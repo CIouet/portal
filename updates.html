@@ -193,6 +193,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>07:00 · GitHub 工具箱 v10.1</span></div>
+      <h3>修掉选路报错，主界面换动画版</h3>
+      <ul><li>修 Windows 上点「开始选路」四个 DNS 全报「String.Split 找不到方法」：改用 .NET 4.5 就有的 char[] 重载</li><li>主界面重做：窗口淡入、两张卡片错开上浮、按钮悬停轻抬按下回弹、启用时状态点呼吸</li><li>运行记录独立成卡片，标题、定时自检、刷新状态收进卡片里，整体更整</li><li>顶部渐变做了缓慢流动，动画都很轻，不占 CPU 也不挡点击</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
       <div class="hd"><span>06:25 · GitHub 工具箱 v10</span></div>
       <h3>新增「网络选路」：DNS 择优 + IP 择优</h3>
       <ul><li>主界面多一个「网络选路」按钮，弹出独立面板，不影响原来的 GitHub 加速</li><li>4 个公共 DNS（阿里/腾讯/114/百度）逐个解析同一域名，按响应毫秒选最快，换到系统网卡上</li><li>再把解析出的 IP 逐个连 443 测速，最快那条写进 hosts 的「# route-accel」标记段</li><li>「还原」一次恢复原 DNS 和 hosts；原 DNS 记在注册表，重开也还在</li></ul>

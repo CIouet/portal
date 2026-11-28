@@ -144,6 +144,31 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .node ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
 .node li{margin:2px 0}
 .note{font-size:12.5px;color:var(--text-3);padding:14px 0 30px;padding-left:34px}
+/* ------- 动效（2026-11-29 加）------- */
+@keyframes mRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:scale(.962)}to{opacity:1;transform:none}}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  body{animation:mFade .38s ease backwards}
+  .top{animation:mDrop .5s cubic-bezier(.22,.61,.36,1) backwards}
+  h1{animation:mRise .6s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero p,.hero .sub,.lead,.intro{animation:mRise .55s .07s cubic-bezier(.22,.61,.36,1) backwards}
+  h2.sec{animation:mRise .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .chip{animation:mPop .34s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 28ms)}
+  .card,.upd-card,.node{animation:mRise .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 42ms)}
+  .card:hover{transform:translateY(-4px)}
+  .ico{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .ico{transform:scale(1.07) rotate(-2deg)}
+  .btn,.icon-btn,.chip{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.982)}
+  .mask{animation:mFade .18s ease backwards}
+  .mask .dlg,.mask .notice{animation:mPop .3s cubic-bezier(.22,.61,.36,1) backwards}
+  .panel.on{animation:mFade .26s ease backwards}
+  .foot{animation:mFade .55s .16s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -167,6 +192,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   </div>
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>04:30 · 全站动效</span></div>
+      <h3>卡片浮起、按钮会回弹</h3>
+      <ul><li>导航站/软件库/游戏资源/更新记录/关于/在线工具 + 收藏夹，统一加入场动画，卡片错开浮起</li><li>标题、说明淡入；按钮悬停轻抬、按下回弹；卡片图标悬停微放大</li><li>弹窗、抽屉、工具面板改成淡入弹出；系统开了「减少动态效果」就自动全关</li></ul>
+    </div></div>
     <div class="node"><div class="box">
       <div class="hd"><span>03:45 · 资源下载拆分</span></div>
       <h3>exe 和 jar 分开下，按版本挑</h3>
@@ -289,9 +319,8 @@ function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textConte
 themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
 </script>
+<script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
+t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
+
 </body>
 </html>
-
-<!-- build ping 190822 -->
-
-<!-- ping 194150 -->

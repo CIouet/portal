@@ -193,6 +193,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>07:10 · 在线工具</span></div>
+      <h3>新增 Minecraft 崩溃报告分析器</h3>
+      <ul><li>粘 crash-report.txt / latest.log 或直接拖文件，自动认 MC 版本、加载器、Java、模组列表</li><li>按常见报错给原因和修法：内存不足、Java 版本、Mixin 冲突、缺前置、重复模组、客户端模组装服务端、显卡/光影、tick 崩溃、jar 损坏等</li><li>列出嫌疑模组（按命中的堆栈行排序），可复制结论、导出 Markdown；全部在浏览器本地解析，不上传</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
       <div class="hd"><span>07:00 · GitHub 工具箱 v10.1</span></div>
       <h3>修掉选路报错，主界面换动画版</h3>
       <ul><li>修 Windows 上点「开始选路」四个 DNS 全报「String.Split 找不到方法」：改用 .NET 4.5 就有的 char[] 重载</li><li>主界面重做：窗口淡入、两张卡片错开上浮、按钮悬停轻抬按下回弹、启用时状态点呼吸</li><li>运行记录独立成卡片，标题、定时自检、刷新状态收进卡片里，整体更整</li><li>顶部渐变做了缓慢流动，动画都很轻，不占 CPU 也不挡点击</li></ul>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>导航站 · 我做过的网站</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f63e8'/%3E%3Cstop offset='1' stop-color='%237c5cf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M23 20h18v27l-9-5.4-9 5.4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f9;--bg-2:#eceef6;--surface:#fff;--surface-2:#f8f9fc;
+  --line:rgba(17,24,39,.08);--line-strong:rgba(17,24,39,.14);
+  --text:#141821;--text-2:#5b6478;--text-3:#8a93a6;
+  --primary:#4f63e8;--primary-2:#7c5cf5;--primary-soft:rgba(79,99,232,.10);
+  --danger:#e5484d;--ok:#12a150;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 24px 60px rgba(16,24,40,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0d12;--bg-2:#0f121a;--surface:#151922;--surface-2:#1b202b;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --text:#eef1f7;--text-2:#a3adc0;--text-3:#7b859a;
+  --primary:#7f8dff;--primary-2:#a78bfa;--primary-soft:rgba(127,141,255,.14);
+  --danger:#ff6b6b;--ok:#3ddc97;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* 顶部 */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(79,99,232,.35)}
+.brand b{font-size:16px;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:var(--text-3);line-height:1.1;margin-top:2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:0 12px;height:38px;max-width:440px;transition:.18s}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search svg{flex:none;opacity:.5}
+.search input{flex:1;border:0;background:transparent;outline:none;height:100%;font-size:14px}
+.kbd{font-size:10px;color:var(--text-3);border:1px solid var(--line-strong);border-radius:5px;padding:1px 5px}
+.spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--line-strong);transform:translateY(-1px)}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:600;cursor:pointer;transition:.15s;
+  background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;box-shadow:0 6px 18px rgba(79,99,232,.28);white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(79,99,232,.34)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--line-strong);background:var(--surface-2)}
+
+/* 分类 */
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--primary-soft);border-color:transparent;color:var(--primary);font-weight:600}
+.chip .n{font-size:11px;opacity:.65;margin-left:4px}
+
+/* 卡片区 */
+h2.sec{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text-3);
+  letter-spacing:.4px;margin:24px 0 12px}
+h2.sec .line{flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;display:flex;gap:13px;align-items:flex-start;transition:.18s;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.ico{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#4f63e8,#7c5cf5);overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.card-main{min-width:0;flex:1}
+.card h3{margin:0 0 3px;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.host{margin-top:8px;font-size:11.5px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--text-3);opacity:.6}
+.act{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:.15s}
+.card:hover .act{opacity:1}
+.act button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
+  cursor:pointer;display:grid;place-items:center;font-size:12px;color:var(--text-2)}
+.act button:hover{background:var(--surface-2);color:var(--text)}
+.empty{padding:60px 0;text-align:center;color:var(--text-3);font-size:14px}
+
+/* 弹层 */
+.mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:40;padding:18px}
+.mask.on{display:grid}
+.dlg{width:min(440px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);
+  padding:22px;border:1px solid var(--line)}
+.dlg h3{margin:0 0 4px;font-size:17px}
+.dlg .sub{font-size:12px;color:var(--text-3);margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--text-2);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface-2);padding:9px 11px;outline:none;transition:.15s;font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);background:var(--surface)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 26px}
+.foot a{color:var(--primary)}
+@media (max-width:720px){
+  .search{max-width:none}
+  .brand small{display:none}
+  .kbd{display:none}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">导</div>
+      <div><b>导航站</b><small>我做过的网站，一处直达</small></div>
+    </div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" placeholder="搜索名称、地址、描述…" autocomplete="off">
+      <span class="kbd">/</span>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="software.html">软件库</a>
+    <button class="btn" id="add">＋ 添加</button>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+  <div class="foot">
+    共 <b id="count">0</b> 个入口 · 数据存在本机浏览器，导出后可直接放到服务器 ·
+    看看 <a href="software.html">软件库</a>
+  </div>
+</div>
+
+<div class="mask" id="mask">
+  <div class="dlg">
+    <h3 id="dlgTitle">添加网站</h3>
+    <div class="sub">只存本地，不会上传</div>
+    <div class="field"><label>名称</label><input id="f-name" placeholder="例如 网址收藏夹"></div>
+    <div class="field"><label>地址</label><input id="f-url" placeholder="https://example.com"></div>
+    <div class="row">
+      <div class="field"><label>分类</label><input id="f-cat" placeholder="作品 / 账号 / 工具" value="作品"></div>
+      <div class="field"><label>图标文字</label><input id="f-letter" maxlength="2" placeholder="自动"></div>
+    </div>
+    <div class="field"><label>描述</label><input id="f-desc" placeholder="一句话说明这个网站做什么"></div>
+    <div class="dlg-foot">
+      <button class="btn ghost" id="cancel">取消</button>
+      <button class="btn" id="save">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='portal.nav.v1';
+const SEED=[
+  {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站'},
+  {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站'},
+  {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub'},
+  {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee'}
+];
+const $=id=>document.getElementById(id);
+const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q'), mask=$('mask');
+const dlgTitle=$('dlgTitle'), f_name=$('f-name'), f_url=$('f-url'), f_cat=$('f-cat'), f_letter=$('f-letter'), f_desc=$('f-desc');
+const btnCancel=$('cancel'), btnSave=$('save');
+let data=load(), filter='全部', editing=null;
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const v=JSON.parse(raw);if(Array.isArray(v)&&v.length)return v}
+  }catch(e){}
+  return SEED.slice();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+
+function host(u){
+  try{return new URL(u,location.href).host}catch(e){return u}
+}
+function letterOf(s){return (s||'').trim().slice(0,1).toUpperCase()||'·'}
+
+function renderChips(){
+  const cats=['全部',...new Set(data.map(d=>d.cat||'未分类'))];
+  chips.innerHTML=cats.map(c=>{
+    const n=c==='全部'?data.length:data.filter(d=>(d.cat||'未分类')===c).length;
+    return `<button class="chip ${c===filter?'on':''}" data-c="${c}">${c}<span class="n">${n}</span></button>`
+  }).join('');
+  chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
+}
+
+function render(){
+  renderChips();
+  const q=(qEl.value||'').trim().toLowerCase();
+  const list=data.filter(d=>{
+    if(filter!=='全部' && (d.cat||'未分类')!==filter) return false;
+    if(!q) return true;
+    return (d.name+' '+d.url+' '+(d.desc||'')+' '+(d.cat||'')).toLowerCase().includes(q)
+  });
+  listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
+  count.textContent=data.length;
+  listEl.querySelectorAll('.card').forEach(c=>{
+    const i=+c.dataset.i;
+    c.onclick=e=>{ if(e.target.closest('.act')) return; window.open(data[i].url,'_blank') };
+  });
+  listEl.querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();openEdit(+b.dataset.edit)});
+  listEl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    if(confirm('删除「'+data[+b.dataset.del].name+'」？')){data.splice(+b.dataset.del,1);save();render()}
+  });
+}
+
+function groupHtml(list){
+  const groups={};
+  list.forEach(d=>{const c=d.cat||'未分类';(groups[c]=groups[c]||[]).push(d)});
+  return Object.keys(groups).map(c=>`
+    <h2 class="sec">${c}<span class="line"></span></h2>
+    <div class="grid">${groups[c].map(d=>card(d)).join('')}</div>
+  `).join('')
+}
+
+function card(d){
+  const i=data.indexOf(d);
+  return `<article class="card" data-i="${i}">
+    <div class="ico">${letterOf(d.letter||d.name)}</div>
+    <div class="card-main">
+      <h3>${esc(d.name)}</h3>
+      <p>${esc(d.desc||'')}</p>
+      <div class="host"><span class="dot"></span>${esc(host(d.url))}${d.tag?'<span class="dot"></span>'+esc(d.tag):''}</div>
+    </div>
+    <div class="act">
+      <button data-edit="${i}" title="编辑">✎</button>
+      <button data-del="${i}" title="删除">✕</button>
+    </div>
+  </article>`
+}
+
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function openEdit(i){
+  editing=i;
+  const d=data[i];
+  dlgTitle.textContent='编辑网站';
+  f_name.value=d.name; f_url.value=d.url; f_cat.value=d.cat||'作品';
+  f_letter.value=d.letter||''; f_desc.value=d.desc||'';
+  mask.classList.add('on'); f_name.focus();
+}
+
+$('add').onclick=()=>{
+  editing=-1; dlgTitle.textContent='添加网站';
+  f_name.value='';f_url.value='';f_cat.value='作品';f_letter.value='';f_desc.value='';
+  mask.classList.add('on'); f_name.focus();
+};
+btnCancel.onclick=()=>mask.classList.remove('on');
+mask.onclick=e=>{if(e.target===mask)mask.classList.remove('on')};
+btnSave.onclick=()=>{
+  const item={name:f_name.value.trim(),url:f_url.value.trim(),cat:f_cat.value.trim()||'作品',
+    letter:f_letter.value.trim(),desc:f_desc.value.trim()};
+  if(!item.name||!item.url){alert('名称和地址要填');return}
+  if(!/^(https?:|\.\/|\/)/.test(item.url)) item.url='https://'+item.url;
+  if(editing>=0) data[editing]=Object.assign({},data[editing],item); else data.unshift(item);
+  save();mask.classList.remove('on');render();
+};
+
+qEl.oninput=render;
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==qEl){e.preventDefault();qEl.focus()}
+  if(e.key==='Escape')mask.classList.remove('on')
+});
+
+const themeBtn=$('theme');
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  themeBtn.textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('portal.theme',t)}catch(e){}
+}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
+
+render();
+</script>
+</body>
+</html>

@@ -154,12 +154,12 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 <div class="wrap">
   <div class="hero">
     <h1>游戏资源</h1>
-    <p>我自己在用的游戏本体、整合包和小工具。每条都写清版本、平台和来源，点开就能下。</p>
+    <p>我自己在用的游戏本体、整合包和模组。每条都写清版本、平台和来源，点开就能下。</p>
   </div>
 
   <div class="how" id="how">
     <b>这里怎么加东西</b>
-    <p>先是曲奇的两样：聊天模组和桌面工具箱。还想要别的，跟我说 <code>名字 + 版本 + 平台 + 链接</code> 就行，我按同样格式排进来。</p>
+    <p>桌面那类工具搬去 <a href="software.html" style="color:inherit;text-decoration:underline">软件库</a> 了，这里只放游戏里的东西。想加别的，跟我说 <code>名字 + 版本 + 平台 + 链接</code>，我照同样格式排进来。</p>
   </div>
 
   <div class="chips" id="chips"></div>
@@ -198,29 +198,6 @@ const GAMES=[
       ['2026-11-28','1.1.11：撤销全屏面板，回到居中 430×330；1.1.5 修 “Can only blur once per frame” 崩溃、补图标和日志']
     ]
   },
-  {
-    name:'曲奇工具箱',
-    ver:'2026-11-28',
-    size:'477 KB',
-    plat:'Windows 7 / 8.1 / 10 / 11',
-    cat:'工具',
-    date:'2026-11-28',
-    status:'可用',
-    icon:'🧰',
-    desc:'桌面小工具：回车喵化 + 定时自动发言（曲奇聊天）。能最小化到托盘继续跑、开机自启，只允许开一个实例。',
-    feats:[
-      '两个 exe：通用版（.NET 4.x）、曲奇工具箱_Win7版.exe（.NET 2.0/3.5），Win8.1 及以下用后者',
-      '自动发言支持单条和最多 8 组消息组，每组最多 12 条，各自算间隔',
-      '只对桌面聊天软件有效（QQ / 微信这类窗口），靠模拟键盘+剪贴板，不进游戏、不按 T',
-      '配置在 %APPDATA%\\QuqiToolbox\\config.txt，和喵化设置同一个文件'
-    ],
-    link:'files/quqi-toolbox-2026-11-28.zip',
-    code:'',
-    changelog:[
-      ['2026-11-28','自动发言去掉关键词应答，只留曲奇聊天定时发送；发送前备份剪贴板文字，发完还原'],
-      ['2026-11-28','防打扰：目标不在前台且你 0.9 秒内动过键鼠就延后 1.5 秒再发，最多试 6 次']
-    ]
-  }
 ];
 
 let filter='全部';

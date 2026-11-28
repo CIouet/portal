@@ -117,6 +117,10 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
 .dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
 .dlg-b h4:first-child{margin-top:0}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surface-2)}
+.dlrow b{font-size:13px;white-space:nowrap}
+.dlrow .sz{font-size:11.5px;color:var(--text-3);flex:1}
+.dlrow .btn{padding:6px 12px;font-size:12px;flex:0 0 auto}
 .dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
   border-top:1px solid var(--line)}
 .chlog{list-style:none;margin:0;padding:0;font-size:13px}
@@ -131,6 +135,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   .grid{grid-template-columns:1fr}
   .hero h1{font-size:22px}
 }
+.dlg-b .bar{position:static!important;bottom:auto!important;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);box-shadow:none}
 </style>
 </head>
 <body>
@@ -187,6 +192,11 @@ const GAMES=[
       '本机编译通过、没在真机跑过；出问题把 latest.log 里 quqi_chat 那几行发我'
     ],
     link:'files/quqi-chat-1.1.12.zip',
+    dls:[
+      {t:'1.21.11 版 jar',short:'1.21.11',f:'files/quqi-chat-1.21.11.jar',sz:'57 KB'},
+      {t:'26.x 版 jar',short:'26.x',f:'files/quqi-chat-26.x.jar',sz:'58 KB'},
+      {t:'模组安装说明',short:'说明',f:'files/quqi-chat-readme.txt',sz:'11 KB'}
+    ],
     code:'',
     changelog:[
       ['2026-11-28','1.1.12：应答不再等 tick，聊天回调回主线程执行，修掉偶发丢消息；每 tick 最多发 3 条防刷屏'],
@@ -241,7 +251,9 @@ function render(){
     else if(g.icon && g.icon.trim().startsWith('<')) icon=g.icon;
     else if(g.icon) icon=esc(g.icon);
     else icon=esc(letter);
-    const act=g.link?`<a class="btn" href="${esc(g.link)}" target="_blank" rel="noopener">打开链接</a>`:`<span class="btn" style="opacity:.45;cursor:default">暂无链接</span>`;
+    let act;
+    if(g.dls && g.dls.length) act=g.dls.slice(0,2).map(d=>`<a class="btn" href="${esc(d.f)}" download title="下载${esc(d.t)}">↓ ${esc(d.short||d.t)}</a>`).join('');
+    else act=g.link?`<a class="btn" href="${esc(g.link)}" target="_blank" rel="noopener">打开链接</a>`:`<span class="btn" style="opacity:.45;cursor:default">暂无链接</span>`;
     return `<article class="card">
       <div class="head">
         <div class="ico">${icon}</div>
@@ -280,11 +292,12 @@ function openDetail(i){
       <h4>这是什么</h4>
       <p class="desc" style="margin-bottom:8px">${esc(g.desc||'')}</p>
       ${(g.feats&&g.feats.length)?`<h4>里面有什么</h4><ul class="feats">${g.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>`:''}
+      ${(g.dls&&g.dls.length)?`<h4>下载哪个</h4>${g.dls.map(d=>`<div class="dlrow"><b>${esc(d.t)}</b><span class="sz">${esc(d.sz||'')}</span><a class="btn" href="${esc(d.f)}" download>下载</a></div>`).join('')}`:''}
       <h4>提取方式</h4>
-      <p class="note">${g.link?(g.link.indexOf('files/')===0?'点下面的按钮直接下载压缩包，不用提取码。':'点下面的按钮打开网盘或来源页'+(g.code?`，提取码 <b>${esc(g.code)}</b>`:'')+'。'):'还没放链接，等我补上。'}</p>
+      <p class="note">${(g.dls&&g.dls.length)?'上面挑一个直接下，不用解压；想一次拿全，下面还有整包。':(g.link?(g.link.indexOf('files/')===0?'点下面的按钮直接下载，不用提取码。':'点下面的按钮打开网盘或来源页'+(g.code?`，提取码 <b>${esc(g.code)}</b>`:'')+'。'):'还没放链接，等我补上。')}</p>
       ${(g.changelog&&g.changelog.length)?`<h4>更新记录</h4><ul class="chlog">${g.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
       <div class="bar">
-        <a class="btn" href="${esc(g.link||'#')}" ${g.link?'target="_blank" rel="noopener"':''} style="flex:1;text-align:center">打开链接</a>
+        <a class="btn ghost" href="${esc(g.link||'#')}" ${g.link?'target="_blank" rel="noopener"':''} style="flex:1;text-align:center">整包下载</a>
       </div>
     </div>`;
   mask.classList.add('on');

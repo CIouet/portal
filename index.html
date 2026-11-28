@@ -75,8 +75,10 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:16px;display:flex;gap:13px;align-items:flex-start;transition:.18s;box-shadow:var(--shadow)}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
-.ico{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
-  font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#4f63e8,#7c5cf5);overflow:hidden}
+.ico{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
+  font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#4f63e8,#7c5cf5);overflow:hidden;
+  box-shadow:0 6px 16px rgba(16,24,40,.16)}
+.ico svg{width:23px;height:23px;display:block}
 .ico img{width:100%;height:100%;object-fit:cover}
 .card-main{min-width:0;flex:1}
 .card h3{margin:0 0 3px;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -152,15 +154,24 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 <script>
 const KEY='portal.nav.v1';
 const SEED=[
-  {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站'},
-  {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站'},
-  {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub'},
-  {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee'},
-  {name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序',tag:'时间线'},
-  {name:'关于',url:'about.html',cat:'本站',desc:'这站是什么、为什么总要开加速',tag:'说明'}
+{name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站',c1:'#4f63e8',c2:'#7c5cf5',icon:'FAV'},
+{name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站',c1:'#7c5cf5',c2:'#a855f7',icon:'BOX'},
+{name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub',c1:'#24292f',c2:'#57606a',icon:'GH'},
+{name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee',c1:'#c31f26',c2:'#e5484d',icon:'CLOUD'},
+{name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序',tag:'时间线',c1:'#0d9488',c2:'#12a150',icon:'CLOCK'},
+{name:'关于',url:'about.html',cat:'本站',desc:'这站是什么、为什么总要开加速',tag:'说明',c1:'#55617a',c2:'#8b95a8',icon:'INFO'}
 ];
+const ICONS={
+  fav:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.4L5.5 21V4a1 1 0 0 1 1-1z"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M12 2.6 20 7v10l-8 4.4L4 17V7z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 7l8 4.4 8-4.4M12 11.4V21" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+  gh:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M7 18h10a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 6.8 9.6A4.3 4.3 0 0 0 7 18z" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 10.4v6" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="7.5" r="1.1" fill="#fff"/></svg>'
+};
+const ICON_KEYS={FAV:'fav',BOX:'box',GH:'gh',CLOUD:'cloud',CLOCK:'clock',INFO:'info'};
 const $=id=>document.getElementById(id);
-const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q'), mask=$('mask');
+const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q');
 let data=load(), filter='全部';
 
 // 列表写死在代码里；以前用旧按钮加过的条目仍会保留显示
@@ -224,7 +235,7 @@ function groupHtml(list){
 function card(d){
   const i=data.indexOf(d);
   return `<article class="card" data-i="${i}">
-    <div class="ico">${letterOf(d.letter||d.name)}</div>
+    <div class="ico" style="background:linear-gradient(135deg,${d.c1||'#4f63e8'},${d.c2||'#7c5cf5'})">${ICONS[ICON_KEYS[d.icon]]||letterOf(d.letter||d.name)}</div>
     <div class="card-main">
       <h3>${esc(d.name)}</h3>
       <p>${esc(d.desc||'')}</p>

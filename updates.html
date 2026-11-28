@@ -193,6 +193,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>07:50 · 站点公告</span></div>
+      <h3>公告按站点分开了</h3>
+      <ul><li>portal 新增自己的站内公告，导航站、软件库、在线工具、GitHub 工具箱的更新以后只在这里公告</li><li>收藏夹的公告不再转发 portal 的更新，只记收藏夹本身的改动</li><li>这次 portal 公告包含：在线工具拆成 7 个独立页、MC 分析器直接点名冲突模组、GitHub 工具箱 v10.1</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
       <div class="hd"><span>07:42 · 在线工具</span></div>
       <h3>MC 崩溃分析器能直接点名冲突模组了</h3>
       <ul><li>支持一次选多个文件：crash-report 和 latest.log 一起读，后者里的 @Redirect conflict 行才是定位“谁和谁抢注入点”的关键</li><li>新增冲突识别：直接写出两个模组名，并给出先禁用哪一个；证据保留原始日志行</li><li>只扫崩溃段和关键冲突行，收紧显卡/缺类规则，减少系统 DLL 和无关警告的误报；只有 crash-report 时会提示补 latest.log</li></ul>
@@ -352,5 +357,6 @@ try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
 <script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
 t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
 
+<script src="notice.js"></script>
 </body>
 </html>

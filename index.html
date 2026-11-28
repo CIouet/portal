@@ -153,12 +153,12 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 </div>
 
 <div class="wrap">
-  <div class="hint">回车直达：<b>g</b> Google · <b>gh</b> GitHub · <b>b</b> B站 · <b>yt</b> YouTube（先打前缀，再打关键词）</div>
+  <div class="hint">打个前缀回车就跳：<b>g</b> → Google，<b>gh</b> → GitHub，<b>b</b> → B站，<b>yt</b> → YouTube，后面跟关键词。</div>
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="foot">
-    共 <b id="count">0</b> 个入口 · 都是我自己做的站 ·
-    看看 <a href="software.html">软件库</a> · <a href="games.html">游戏资源</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
+    共 <b id="count">0</b> 个入口，全是我自己做的站 ·
+    <a href="software.html">软件库</a> · <a href="games.html">游戏资源</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
   </div>
 </div>
 
@@ -167,11 +167,11 @@ const KEY='portal.nav.v1';
 const SEED=[
 {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站',c1:'#4f63e8',c2:'#7c5cf5',icon:'FAV'},
 {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站',c1:'#7c5cf5',c2:'#a855f7',icon:'BOX'},
-{name:'游戏资源',url:'games.html',cat:'作品',desc:'我攒的游戏本体、整合包和小工具，版本和来源都写清楚',tag:'游戏',c1:'#f59e0b',c2:'#ef5350',icon:'GAME'},
+{name:'游戏资源',url:'games.html',cat:'作品',desc:'我攒的游戏本体、整合包和模组，版本和来源都写清楚',tag:'游戏',c1:'#f59e0b',c2:'#ef5350',icon:'GAME'},
 {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub',c1:'#24292f',c2:'#57606a',icon:'GH'},
 {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee',c1:'#c31f26',c2:'#e5484d',icon:'CLOUD'},
-{name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序',tag:'时间线',c1:'#0d9488',c2:'#12a150',icon:'CLOCK'},
-{name:'关于',url:'about.html',cat:'本站',desc:'这站是什么、为什么总要开加速',tag:'说明',c1:'#55617a',c2:'#8b95a8',icon:'INFO'}
+{name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序排',tag:'时间线',c1:'#0d9488',c2:'#12a150',icon:'CLOCK'},
+{name:'关于',url:'about.html',cat:'本站',desc:'这站是什么，为什么总提 GitHub 加速',tag:'说明',c1:'#55617a',c2:'#8b95a8',icon:'INFO'}
 ];
 const ICONS={
   fav:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.4L5.5 21V4a1 1 0 0 1 1-1z"/></svg>',

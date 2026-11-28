@@ -138,6 +138,31 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   .grid{grid-template-columns:1fr}
 }
 .dlg-b .bar{position:static!important;bottom:auto!important;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);box-shadow:none}
+/* ------- 动效（2026-11-29 加）------- */
+@keyframes mRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:scale(.962)}to{opacity:1;transform:none}}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  body{animation:mFade .38s ease backwards}
+  .top{animation:mDrop .5s cubic-bezier(.22,.61,.36,1) backwards}
+  h1{animation:mRise .6s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero p,.hero .sub,.lead,.intro{animation:mRise .55s .07s cubic-bezier(.22,.61,.36,1) backwards}
+  h2.sec{animation:mRise .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .chip{animation:mPop .34s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 28ms)}
+  .card,.upd-card,.node{animation:mRise .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 42ms)}
+  .card:hover{transform:translateY(-4px)}
+  .ico{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .ico{transform:scale(1.07) rotate(-2deg)}
+  .btn,.icon-btn,.chip{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.982)}
+  .mask{animation:mFade .18s ease backwards}
+  .mask .dlg,.mask .notice{animation:mPop .3s cubic-bezier(.22,.61,.36,1) backwards}
+  .panel.on{animation:mFade .26s ease backwards}
+  .foot{animation:mFade .55s .16s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -346,5 +371,8 @@ document.getElementById('q').oninput=render;
 render();
 </script>
 <!-- build ping 2026-11-28T22:47 -->
+<script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
+t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
+
 </body>
 </html>

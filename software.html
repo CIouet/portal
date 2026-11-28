@@ -61,10 +61,17 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
 .hero p{margin:0;color:var(--text-2);font-size:14px}
 
-.upd{margin:20px 0 2px}
-.upd-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
-.upd-h b{font-size:13px;color:var(--text-3);letter-spacing:.4px;font-weight:600}
-.upd-h span{font-size:11.5px;color:var(--text-3);opacity:.8}
+.upd{margin:18px 0 2px}
+.upd-h{display:flex;align-items:center;gap:10px;margin-bottom:0}
+.upd-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  border-radius:10px;padding:7px 11px;cursor:pointer;transition:.15s}
+.upd-toggle:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.upd-toggle b{font-size:13px;color:var(--text-2);letter-spacing:.3px;font-weight:600}
+.upd-toggle span{font-size:11.5px;color:var(--text-3)}
+.upd-toggle .chev{transition:.18s;display:inline-block}
+.upd:not(.closed) .upd-toggle .chev{transform:rotate(180deg)}
+.upd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px;margin-top:10px}
+.upd.closed .upd-list{display:none}
 .upd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
 .upd-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;cursor:pointer;
   transition:.16s;box-shadow:var(--shadow)}
@@ -151,8 +158,12 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     <h1>软件库</h1>
     <p>全部单文件、免安装，下载就能用。每个软件都写清楚版本、大小和改了什么。</p>
   </div>
-  <div class="upd">
-    <div class="upd-h"><b>最近更新</b><span id="updCount"></span><span style="flex:1"></span><a href="updates.html" style="font-size:12px;color:var(--primary);font-weight:600">全部记录 →</a></div>
+  <div class="upd closed" id="updBox">
+    <div class="upd-h">
+      <button class="upd-toggle" id="updToggle" aria-expanded="false"><b>最近更新</b><span id="updCount"></span><span class="chev">▾</span></button>
+      <span style="flex:1"></span>
+      <a href="updates.html" style="font-size:12px;color:var(--primary);font-weight:600">全部记录 →</a>
+    </div>
     <div class="upd-list" id="updList"></div>
   </div>
   <div class="chips" id="chips"></div>
@@ -224,6 +235,9 @@ function renderUpdates(){
       <div class="upd-txt">${esc(u.txt)}</div>
     </article>`).join('');
   el.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>openDetail(UPDATES[+c.dataset.u].app));
+  const box=document.getElementById('updBox'), btn=document.getElementById('updToggle');
+  btn.onclick=()=>{const closed=box.classList.toggle('closed');btn.setAttribute('aria-expanded',String(!closed))};
+  btn.setAttribute('aria-expanded','false');
 }
 
 function render(){

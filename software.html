@@ -96,8 +96,8 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .ico svg{width:32px;height:32px}
 .ico img{width:100%;height:100%}
 .head h3{margin:0;font-size:16px;font-weight:700}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
-.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.pill{font-size:10.5px;padding:2px 7px;white-space:nowrap;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
 .pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .desc{font-size:13px;color:var(--text-2);margin:0}
 .feats{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
@@ -201,10 +201,27 @@ const APPS=[
     feats:['bat 菜单，纯脚本无 exe','proxy-toggle.bat 双击即切换代理开关','自动探测本机代理端口','含 README 说明'],
     dl:'files/github-toolbox.zip',
     changelog:[['2026-11-28','加入 -NoPause 参数、IP 测速缓存；与 GUI 版共用同一份脚本']]
+  },
+  {
+    name:'曲奇工具箱', ver:'2026-11-28', size:'477 KB', plat:'Windows', os:'Windows 7 / 8.1 / 10 / 11（x86，含 Win7 版）',
+    date:'2026-11-28', status:'可用',
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="19" height="11.5" rx="2.4"/><path d="M8.5 8V6.2A1.8 1.8 0 0 1 10.3 4.4h3.4A1.8 1.8 0 0 1 15.5 6.2V8"/><path d="M2.5 12.6h19"/><rect x="10" y="11" width="4" height="3" rx="1" fill="#fff" stroke="none"/></svg>',
+    desc:'桌面小工具：打字回车自动喵化，外加定时自动发言。能收进托盘继续跑、开机自启，只允许开一个实例。',
+    feats:['两个 exe：通用版（.NET 4.x）与 Win7 版（.NET 2.0/3.5），Win8.1 及以下用后者',
+           '自动发言支持单条 + 最多 8 组消息组，每组最多 12 条，各自算间隔',
+           '只对桌面聊天软件有效（QQ / 微信窗口），靠模拟键盘+剪贴板，不进游戏',
+           '发送前备份剪贴板、发完还原；你在动键鼠时会让开，不抢焦点'],
+    dl:'files/quqi-toolbox-2026-11-28.zip',
+    changelog:[
+      ['2026-11-28','自动发言去掉关键词应答，只留曲奇聊天定时发送（QQ/微信不写聊天文件，留着只会像坏了）'],
+      ['2026-11-28','新增防打扰：目标不在前台且你 0.9 秒内动过键鼠就延后 1.5 秒，最多试 6 次'],
+      ['2026-11-28','配置统一到 %APPDATA%\\QuqiToolbox\\config.txt，和喵化设置同一份']
+    ]
   }
 ];
 
 const UPDATES=[
+  {app:2,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'},
   {app:0,ver:'v8',when:'今天 19:40',txt:'图标换成 GitHub 官方标记；系统代理整块删除，窗口和任务栏也改用新图标'},
   {app:0,ver:'v7',when:'今天 19:25',txt:'加速卡片改成整行，新增「打开 GitHub」按钮'},
   {app:0,ver:'v6',when:'今天 18:31',txt:'新增「最小化到托盘」，勾选后记住'},

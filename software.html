@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>软件库 · 我自己写的软件</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f63e8'/%3E%3Cstop offset='1' stop-color='%237c5cf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='17' y='21' width='30' height='22' rx='4' fill='%23fff'/%3E%3Crect x='17' y='21' width='30' height='6' rx='3' fill='%23c9cdfb'/%3E%3Crect x='23' y='31' width='10' height='3' rx='1.5' fill='%234f63e8'/%3E%3Crect x='23' y='37' width='16' height='3' rx='1.5' fill='%234f63e8'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f9;--surface:#fff;--surface-2:#f8f9fc;
+  --line:rgba(17,24,39,.08);--line-strong:rgba(17,24,39,.14);
+  --text:#141821;--text-2:#5b6478;--text-3:#8a93a6;
+  --primary:#4f63e8;--primary-2:#7c5cf5;--primary-soft:rgba(79,99,232,.10);
+  --danger:#e5484d;--ok:#12a150;--warn:#d98324;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 24px 60px rgba(16,24,40,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0d12;--surface:#151922;--surface-2:#1b202b;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --text:#eef1f7;--text-2:#a3adc0;--text-3:#7b859a;
+  --primary:#7f8dff;--primary-2:#a78bfa;--primary-soft:rgba(127,141,255,.14);
+  --danger:#ff6b6b;--ok:#3ddc97;--warn:#f0b45e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);
+  display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 6px 16px rgba(79,99,232,.35)}
+.brand b{font-size:16px}
+.brand small{display:block;font-size:11px;color:var(--text-3);line-height:1.1;margin-top:2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:0 12px;height:38px;max-width:400px}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search svg{flex:none;opacity:.5}
+.search input{flex:1;border:0;background:transparent;outline:none;height:100%;font-size:14px}
+.spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:600;cursor:pointer;transition:.15s;
+  background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;box-shadow:0 6px 18px rgba(79,99,232,.28);white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--surface-2)}
+
+.hero{padding:34px 0 6px}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+.hero p{margin:0;color:var(--text-2);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--primary-soft);border-color:transparent;color:var(--primary);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#5660f6,#9a5af3);box-shadow:0 8px 20px rgba(90,96,246,.28);overflow:hidden}
+.ico svg{width:32px;height:32px}
+.ico img{width:100%;height:100%}
+.head h3{margin:0;font-size:16px;font-weight:700}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.desc{font-size:13px;color:var(--text-2);margin:0}
+.feats{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
+.feats li{margin:2px 0}
+.bar{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.bar .btn{flex:1;text-align:center;padding:10px 12px;font-size:13.5px}
+.note{font-size:11.5px;color:var(--text-3)}
+.empty{padding:60px 0;text-align:center;color:var(--text-3)}
+
+.mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:40;padding:18px;overflow:auto}
+.mask.on{display:grid}
+.dlg{width:min(560px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);overflow:hidden}
+.dlg-h{padding:20px 22px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;position:relative}
+.dlg-h h3{margin:0;font-size:18px}
+.dlg-h p{margin:4px 0 0;font-size:12.5px;opacity:.85}
+.dlg-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.18);color:#fff;font-size:15px}
+.dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
+.dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
+  border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(0,0,0,.04)}
+.dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
+.dlg-b h4:first-child{margin-top:0}
+.chlog{list-style:none;margin:0;padding:0;font-size:13px}
+.chlog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.chlog li:last-child{border:0}
+.chlog b{flex:none;color:var(--primary);font-weight:600;min-width:44px}
+.chlog span{color:var(--text-2)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 26px}
+.foot a{color:var(--primary)}
+@media (max-width:720px){
+  .brand small{display:none}.search{max-width:none}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">软</div>
+      <div><b>软件库</b><small>自己写的，放这儿随便下</small></div>
+    </div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" placeholder="搜索软件、功能…" autocomplete="off">
+    </div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="index.html">导航站</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>软件库</h1>
+    <p>全部单文件、免安装，下载就能用。每个软件都写清楚版本、大小和改了什么。</p>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="foot">
+    共 <b id="count">0</b> 个软件 · 下载遇到问题先去 <a href="index.html">导航站</a> 开 GitHub 加速
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="dlg" id="dlg"></div></div>
+
+<script>
+const GH_MARK = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
+
+const APPS=[
+  {
+    name:'GitHub 工具箱', ver:'v8', size:'97 KB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
+    date:'2026-11-28', status:'可用', icon:GH_MARK,
+    desc:'一键给 GitHub 加速：测速挑最快 IP 写进 hosts，随时一键还原。只有一个 exe，不用安装。',
+    feats:['测速挑最快 IP，只改 GitHub 的 8 个域名','还原时只删自己的条目，你加的 hosts 行不动','可选最小化到托盘，双击图标恢复','界面自带运行记录，每个域名多少毫秒都看得到'],
+    dl:'files/GitHubToolbox.exe',
+    changelog:[
+      ['v8','换成 GitHub 官方标记图标；系统代理功能整块删除，只保留加速'],
+      ['v7','界面由两卡片改成一整张，新增「打开 GitHub」按钮'],
+      ['v6','新增「最小化到托盘」，勾选后记住'],
+      ['v5','修卡死：去掉脚本末尾的等待回车；测速按 IP 去重，超时 0.9→0.7 秒'],
+      ['v4','无边框圆角窗口，自绘标题栏'],
+      ['v3','修 .NET 4.5 没有 String.Split 重载导致的报错']
+    ]
+  },
+  {
+    name:'GitHub 工具箱 · 命令行版', ver:'2026-11-28', size:'8 KB', plat:'Windows', os:'Windows 8.1+，需 PowerShell',
+    date:'2026-11-28', status:'可用', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>',
+    desc:'不想开界面就用这个。双击 RUN.bat 出菜单：1 加速 / 2 还原 / 3 开代理 / 4 关代理 / 5 查状态。',
+    feats:['bat 菜单，纯脚本无 exe','proxy-toggle.bat 双击即切换代理开关','自动探测本机代理端口','含 README 说明'],
+    dl:'files/github-toolbox.zip',
+    changelog:[['2026-11-28','加入 -NoPause 参数、IP 测速缓存；与 GUI 版共用同一份脚本']]
+  }
+];
+
+let filter='全部';
+const cats=['全部','Windows'];
+
+function chipRender(){
+  chips.innerHTML=cats.map(c=>{
+    const n=c==='全部'?APPS.length:APPS.filter(a=>a.plat==='Windows').length;
+    return `<button class="chip ${c===filter?'on':''}" data-c="${c}">${c}<span style="font-size:11px;opacity:.6;margin-left:4px">${n}</span></button>`
+  }).join('');
+  chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.c;render()});
+}
+
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function render(){
+  chipRender();
+  const q=(document.getElementById('q').value||'').trim().toLowerCase();
+  const list=APPS.filter(a=>{
+    if(filter!=='全部' && a.plat!==filter) return false;
+    if(!q) return true;
+    return (a.name+' '+a.desc+' '+a.feats.join(' ')+' '+a.os).toLowerCase().includes(q)
+  });
+  grid.innerHTML=list.length?list.map(a=>{
+    const i=APPS.indexOf(a);
+    return `<article class="card">
+      <div class="head">
+        <div class="ico">${a.icon}</div>
+        <div style="min-width:0">
+          <h3>${esc(a.name)}</h3>
+          <div class="meta">
+            <span class="pill">${esc(a.ver)}</span>
+            <span class="pill">${esc(a.size)}</span>
+            <span class="pill">${esc(a.plat)}</span>
+            <span class="pill ok">${esc(a.status)}</span>
+          </div>
+        </div>
+      </div>
+      <p class="desc">${esc(a.desc)}</p>
+      <ul class="feats">${a.feats.slice(0,3).map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
+      <div class="note">更新：${esc(a.date)}</div>
+      <div class="bar">
+        <button class="btn ghost" data-detail="${i}">详情</button>
+        <a class="btn" href="${esc(a.dl)}" download>下载</a>
+      </div>
+    </article>`
+  }).join(''):'<div class="empty" style="grid-column:1/-1">没有匹配的软件</div>';
+  count.textContent=APPS.length;
+  grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));
+}
+
+function openDetail(i){
+  const a=APPS[i];
+  dlg.innerHTML=`
+    <div class="dlg-h">
+      <h3>${esc(a.name)} <span style="font-size:12px;opacity:.85;font-weight:400">${esc(a.ver)}</span></h3>
+      <p>${esc(a.os)} · ${esc(a.size)} · 更新于 ${esc(a.date)}</p>
+      <button class="dlg-x" id="x">✕</button>
+    </div>
+    <div class="dlg-b">
+      <h4>能做什么</h4>
+      <p class="desc" style="margin-bottom:8px">${esc(a.desc)}</p>
+      <ul class="feats">${a.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
+      <h4>更新记录</h4>
+      <ul class="chlog">${a.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>
+      <p class="note" style="margin-top:14px">下载的是原始文件，Windows 可能提示"不常下载"，点"保留"即可。</p>
+      <div class="bar" style="margin-top:14px">
+        <a class="btn" href="${esc(a.dl)}" download style="flex:1;text-align:center">下载 ${esc(a.ver)}</a>
+      </div>
+    </div>`;
+  mask.classList.add('on');
+  dlg.querySelector('#x').onclick=close;
+}
+
+function close(){mask.classList.remove('on')}
+mask.onclick=e=>{if(e.target===mask)close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const themeBtn=document.getElementById('theme');
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  themeBtn.textContent=t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('portal.theme',t)}catch(e){}
+}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
+
+document.getElementById('q').oninput=render;
+render();
+</script>
+</body>
+</html>

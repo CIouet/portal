@@ -164,7 +164,7 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
   <div id="list"></div>
   <div class="foot">
     共 <b id="count">0</b> 个入口，全是我自己做的站 ·
-    <a href="software.html">软件库</a> · <a href="games.html">游戏资源</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
+    <a href="software.html">软件库</a> · <a href="games.html">游戏资源</a> · <a href="tools.html">在线工具</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
   </div>
 </div>
 
@@ -174,6 +174,7 @@ const SEED=[
 {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站',c1:'#4f63e8',c2:'#7c5cf5',icon:'FAV'},
 {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站',c1:'#7c5cf5',c2:'#a855f7',icon:'BOX'},
 {name:'游戏资源',url:'games.html',cat:'作品',desc:'我攒的游戏本体、整合包和模组，版本和来源都写清楚',tag:'游戏',c1:'#f59e0b',c2:'#ef5350',icon:'GAME'},
+{name:'在线工具',url:'tools.html',cat:'作品',desc:'JSON、时间戳、Base64、二维码，全在本地跑',tag:'工具',c1:'#0ea5e9',c2:'#10b981',icon:'TOOL'},
 {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub',c1:'#24292f',c2:'#57606a',icon:'GH'},
 {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee',c1:'#c31f26',c2:'#e5484d',icon:'CLOUD'},
 {name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序排',tag:'时间线',c1:'#0d9488',c2:'#12a150',icon:'CLOCK'},
@@ -186,9 +187,10 @@ const ICONS={
   cloud:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M7 18h10a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 6.8 9.6A4.3 4.3 0 0 0 7 18z" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
   game:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="2.6" y="7.6" width="18.8" height="9" rx="4.5"/><path d="M7 14v-4M5 12h4"/><circle cx="16.3" cy="10.5" r="1.1" fill="#fff"/><circle cx="18.4" cy="13.2" r="1.1" fill="#fff"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M9.2 8.2 4.6 3.6 3.6 4.6l4.6 4.6"/><path d="M6.9 10.5 3 14.4l3.6 3.6 3.9-3.9"/><circle cx="14.8" cy="9.2" r="4.6"/><path d="M18.2 12.6 21 15.4l-2.4 2.4"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 10.4v6" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="7.5" r="1.1" fill="#fff"/></svg>'
 };
-const ICON_KEYS={FAV:'fav',BOX:'box',GH:'gh',CLOUD:'cloud',CLOCK:'clock',INFO:'info',GAME:'game'};
+const ICON_KEYS={FAV:'fav',BOX:'box',GH:'gh',CLOUD:'cloud',CLOCK:'clock',INFO:'info',GAME:'game',TOOL:'tool'};
 const $=id=>document.getElementById(id);
 const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q');
 let data=load(), filter='全部';

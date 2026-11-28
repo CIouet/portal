@@ -1,17 +1,84 @@
 (function () {
-  var NOTICE = {
-    id: "p-2026-11-29-1",
-    tag: "更新公告",
-    date: "2026-11-29",
-    title: "在线工具、MC 分析器和工具箱都更新了",
-    items: [
-      "在线工具拆成 7 个独立页：JSON、时间戳、Base64、URL、命名、二维码、MC 崩溃，各占一页，互不跳转。",
-      "MC 崩溃分析器可以一次读 crash-report 和 latest.log，直接点名抢同一个注入点的两个模组，并给出先禁用哪一个。",
-      "GitHub 工具箱更新到 v10.1：修掉 Windows 上「开始选路」的报错，主界面换成带动画的新版。"
-    ],
-    ok: "知道了"
+  var PAGES = {
+    "index.html": {
+      id: "p-nav-2026-11-29-1",
+      tag: "导航站公告",
+      date: "2026-11-29",
+      title: "导航站有自己的公告了",
+      items: [
+        "以后导航站自己的改动只在这里说；软件库、游戏资源、在线工具的更新，各回各页公告。",
+        "收藏夹的公告也只记收藏夹本身，不再转发 portal 的内容。",
+        "导航站内容没动，常逛的入口、分类和搜索都还在。"
+      ],
+      ok: "知道了"
+    },
+    "software.html": {
+      id: "p-soft-2026-11-29-1",
+      tag: "软件库公告",
+      date: "2026-11-29",
+      title: "GitHub 工具箱更新到 v10.1",
+      items: [
+        "修掉 Windows 上点「开始选路」时四个 DNS 全报 String.Split 找不到方法的问题。",
+        "主界面换成动画版：窗口淡入、卡片错开上浮、按钮悬停轻抬，运行记录独立成卡片。",
+        "下载文件是 GitHubToolbox-v10.1.exe，约 180 KB；旧版仍保留，方便回退。"
+      ],
+      ok: "知道了"
+    },
+    "games.html": {
+      id: "p-games-2026-11-29-1",
+      tag: "游戏资源公告",
+      date: "2026-11-29",
+      title: "曲奇聊天下载拆成 exe 和 jar 了",
+      items: [
+        "曲奇聊天现在按平台分开：Windows 选 exe，直接双击；Fabric 模组选对应 MC 版本的 jar。",
+        "1.21.11 和 26.x 的 jar 分开放在卡片里，不要拿错版本。",
+        "曲奇工具箱仍然分 Win7 兼容版和普通版，下载前看清楚系统。"
+      ],
+      ok: "知道了"
+    },
+    "tools.html": {
+      id: "p-tools-2026-11-29-1",
+      tag: "在线工具公告",
+      date: "2026-11-29",
+      title: "工具拆成 7 个独立页，MC 分析器升级",
+      items: [
+        "JSON、时间戳、Base64、URL、命名、二维码、MC 崩溃各占一页，页内不互跳，也不回入口。",
+        "MC 分析器支持一次读 crash-report 和 latest.log，能直接点名抢同一个注入点的两个模组，并给出先禁哪一个。",
+        "所有工具仍然全程本地计算：不联网、不上传、不留记录。"
+      ],
+      ok: "知道了"
+    },
+    "about.html": {
+      id: "p-about-2026-11-29-1",
+      tag: "关于页公告",
+      date: "2026-11-29",
+      title: "关于页的公告也独立了",
+      items: [
+        "这里只放关于本站和这套站点的说明，不再混入软件库、游戏资源、在线工具的更新。",
+        "本站全部是单文件静态页，托管在 GitHub Pages；不收集账号，也不放统计脚本。",
+        "各页公告互不影响，看过一个不会把别的页也一起消掉。"
+      ],
+      ok: "知道了"
+    },
+    "updates.html": {
+      id: "p-updates-2026-11-29-1",
+      tag: "更新记录公告",
+      date: "2026-11-29",
+      title: "更新记录现在按站点分开记",
+      items: [
+        "portal 的改动都记在这条时间线上，最新的在最上面；每条都能对上具体页面。",
+        "各页的弹窗公告只管自己那一站，不会再出现「软件库更新、收藏夹弹窗」这种错位。",
+        "旧的记录没删，往下翻还能看到 v9、v10、v10.1 这些历史节点。"
+      ],
+      ok: "知道了"
+    }
   };
-  try { if (localStorage.getItem("portal.notice.v1") === NOTICE.id) return; } catch (e) {}
+
+  var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  if (!PAGES[file]) file = "index.html";
+  var NOTICE = PAGES[file];
+  var storeKey = "portal.notice." + NOTICE.id;
+  try { if (localStorage.getItem(storeKey) === "1") return; } catch (e) {}
 
   var css = "" +
     ".pn-mask{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;" +
@@ -49,7 +116,7 @@
       '<div class="pn-bar"><button class="pn-ok" type="button">' + NOTICE.ok + '</button></div>' +
     '</div>';
   function close() {
-    try { localStorage.setItem("portal.notice.v1", NOTICE.id); } catch (e) {}
+    try { localStorage.setItem(storeKey, "1"); } catch (e) {}
     mask.classList.remove("on");
     setTimeout(function () { mask.remove(); }, 220);
   }

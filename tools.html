@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>在线工具 · 全在本地跑</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M22 44l10-26 10 26M26 36h12' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f6fb;--surface:#fff;--surface-2:#f0f2f8;--text:#141a2b;--text-2:#55617a;--text-3:#8b95a8;
+  --line:#e3e7f0;--line-strong:#cfd6e6;--primary:#0ea5e9;--primary-2:#10b981;--soft:rgba(14,165,233,.12);
+  --shadow:0 12px 32px rgba(20,26,43,.09);
+}
+html[data-theme="dark"]{
+  --bg:#0e1117;--surface:#161b24;--surface-2:#1d232e;--text:#eef2f9;--text-2:#a9b3c6;--text-3:#7c8699;
+  --line:#252d3a;--line-strong:#334052;--soft:rgba(14,165,233,.18);
+  --shadow:0 12px 32px rgba(0,0,0,.4);
+}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 6px 16px rgba(14,165,233,.3)}
+.brand b{font-size:15px}
+.brand small{display:block;color:var(--text-3);font-size:11.5px}
+.spacer{flex:1}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text-2);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.15s}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--text)}
+.hero{padding:34px 0 8px}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:-.3px}
+.hero p{margin:0;color:var(--text-2);font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--soft);border-color:transparent;color:var(--primary);font-weight:650}
+.panel{display:none;margin:14px 0 10px}
+.panel.on{display:block}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:15px}
+.card .sub{color:var(--text-3);font-size:12px;margin:0 0 12px}
+textarea,input[type=text],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--text);border-radius:11px;padding:11px 12px;font-size:13px;outline:none;transition:.15s;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+textarea:focus,input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--soft);background:var(--surface)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:10px;padding:8px 14px;
+  font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--line-strong);color:var(--text)}
+.btn.main{border-color:transparent;color:#fff;font-weight:600;background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  box-shadow:0 6px 16px rgba(14,165,233,.24)}
+.out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:12px;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;
+  max-height:340px;overflow:auto;color:var(--text-2)}
+.err{color:#e5484d;font-size:12px;margin-top:8px;min-height:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.label{font-size:12px;color:var(--text-3);margin:12px 0 5px}
+.pair{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-top:8px;background:var(--surface-2)}
+.pair b{flex:none;width:112px;font-size:12px;color:var(--text-3);font-weight:600}
+.pair span{flex:1;min-width:0;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.pair .mini{border:0;background:transparent;color:var(--primary);cursor:pointer;font-size:12px;flex:none}
+.qrbox{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+#qrCanvas{width:232px;height:232px;background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 28px}
+@media(max-width:720px){
+  .hero{padding:24px 0 6px}.hero h1{font-size:22px}
+  .grid2{grid-template-columns:1fr}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">工</div>
+      <div><b>在线工具</b><small>全在本地跑，不上传</small></div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn" href="index.html">导航站</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>在线工具</h1>
+    <p>JSON 格式化、时间戳、Base64、URL 编码、命名转换、二维码。全部在浏览器里算，不联网也不上传。</p>
+  </div>
+
+  <div class="chips" id="tabs">
+    <button class="chip on" data-t="json">JSON</button>
+    <button class="chip" data-t="ts">时间戳</button>
+    <button class="chip" data-t="b64">Base64</button>
+    <button class="chip" data-t="url">URL 编码</button>
+    <button class="chip" data-t="case">命名转换</button>
+    <button class="chip" data-t="qr">二维码</button>
+  </div>
+
+  <!-- JSON -->
+  <div class="panel on" id="p-json">
+    <div class="card">
+      <h2>JSON 格式化</h2>
+      <p class="sub">粘一段 JSON 进来，缩进 2 空格；压缩版是去掉所有换行和空格。</p>
+      <textarea id="jsonIn" placeholder='{"a":1,"b":[2,3],"c":{"d":"文字"}}'></textarea>
+      <div class="bar">
+        <button class="btn main" id="jsonPretty">格式化</button>
+        <button class="btn" id="jsonMin">压缩</button>
+        <button class="btn" id="jsonCopy">复制结果</button>
+        <button class="btn" id="jsonClear">清空</button>
+      </div>
+      <div class="err" id="jsonErr"></div>
+      <div class="out" id="jsonOut">结果会显示在这里</div>
+    </div>
+  </div>
+
+  <!-- 时间戳 -->
+  <div class="panel" id="p-ts">
+    <div class="card">
+      <h2>时间戳转换</h2>
+      <p class="sub">10 位按秒算，13 位按毫秒算，自动认。下面是本机时间。</p>
+      <div class="pair"><b>现在</b><span id="nowLine">—</span><button class="mini" id="tsNow">用它</button></div>
+      <div class="label">时间戳 → 时间</div>
+      <div class="grid2">
+        <input type="text" id="tsIn" placeholder="1764374400 或 1764374400000">
+        <input type="text" id="tsOut" readonly placeholder="转换结果">
+      </div>
+      <div class="label">时间 → 时间戳</div>
+      <div class="grid2">
+        <input type="datetime-local" id="dtIn">
+        <div class="pair" style="margin:0"><b style="width:auto">秒 / 毫秒</b><span id="dtOut">—</span><button class="mini" id="dtCopy">复制</button></div>
+      </div>
+      <div class="bar"><button class="btn" id="tsCalc">换算</button></div>
+      <div class="err" id="tsErr"></div>
+    </div>
+  </div>
+
+  <!-- Base64 -->
+  <div class="panel" id="p-b64">
+    <div class="card">
+      <h2>Base64</h2>
+      <p class="sub">中文按 UTF-8 处理，不会出现乱码；解码失败会提示。</p>
+      <textarea id="b64In" placeholder="要编码的文字，或者一段 Base64"></textarea>
+      <div class="bar">
+        <button class="btn main" id="b64Enc">编码</button>
+        <button class="btn" id="b64Dec">解码</button>
+        <button class="btn" id="b64Copy">复制结果</button>
+      </div>
+      <div class="err" id="b64Err"></div>
+      <div class="out" id="b64Out">结果会显示在这里</div>
+    </div>
+  </div>
+
+  <!-- URL -->
+  <div class="panel" id="p-url">
+    <div class="card">
+      <h2>URL 编码</h2>
+      <p class="sub">整段编码会把 <b>:/?&amp;=</b> 也转掉，适合放进参数里；解码两种都能吃。</p>
+      <textarea id="urlIn" placeholder="https://example.com/搜索?q=中文&amp;page=2"></textarea>
+      <div class="bar">
+        <button class="btn main" id="urlEnc">整段编码</button>
+        <button class="btn" id="urlEncPart">只编码值</button>
+        <button class="btn" id="urlDec">解码</button>
+        <button class="btn" id="urlCopy">复制结果</button>
+      </div>
+      <div class="err" id="urlErr"></div>
+      <div class="out" id="urlOut">结果会显示在这里</div>
+    </div>
+  </div>
+
+  <!-- 命名 -->
+  <div class="panel" id="p-case">
+    <div class="card">
+      <h2>命名转换</h2>
+      <p class="sub">粘一句「用户 登录 次数」或者 user_login_count，下面几种写法一次给全，点右边复制。</p>
+      <textarea id="caseIn" style="min-height:70px" placeholder="user login count"></textarea>
+      <div class="bar"><button class="btn main" id="caseGo">转换</button></div>
+      <div id="caseOut"></div>
+    </div>
+  </div>
+
+  <!-- 二维码 -->
+  <div class="panel" id="p-qr">
+    <div class="card">
+      <h2>二维码</h2>
+      <p class="sub">文字、网址都行，生成后可下载 PNG。图片在本地画，不会发到任何服务器。</p>
+      <textarea id="qrIn" style="min-height:80px" placeholder="https://ciouet.github.io/portal/">https://ciouet.github.io/portal/</textarea>
+      <div class="bar">
+        <button class="btn main" id="qrGo">生成</button>
+        <a class="btn" id="qrDl" download="qrcode.png" href="#">下载 PNG</a>
+        <span class="sub" style="margin:0">容错级别 M，短文本更清晰</span>
+      </div>
+      <div class="qrbox"><canvas id="qrCanvas" width="232" height="232"></canvas></div>
+      <div class="err" id="qrErr"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    全在浏览器里算 · 不联网、不上传、不留记录 · 回 <a href="index.html">导航站</a> · 看 <a href="software.html">软件库</a>
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+  "use strict";
+  function $(s){return document.querySelector(s)}
+
+  /* 主题 */
+  var themeBtn=$("#theme");
+  function setTheme(t){
+    document.documentElement.dataset.theme=t;
+    themeBtn.textContent=t==='dark'?'☀️':'🌙';
+    try{localStorage.setItem('portal.theme',t)}catch(e){}
+  }
+  themeBtn.onclick=function(){ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); };
+  try{ var t0=localStorage.getItem('portal.theme'); if(t0) setTheme(t0); }catch(e){}
+
+  /* 复制 */
+  function copyText(s){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(s).catch(function(){return legacy()});
+    }
+    return legacy();
+    function legacy(){
+      return new Promise(function(res,rej){
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=s; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          var ok=document.execCommand('copy'); document.body.removeChild(ta);
+          ok?res():rej(new Error('copy failed'));
+        }catch(e){rej(e)}
+      });
+    }
+  }
+  function flash(btn,txt){
+    var old=btn.textContent; btn.textContent=txt||'已复制';
+    setTimeout(function(){btn.textContent=old},1300);
+  }
+
+  /* Tab */
+  var tabs=$("#tabs");
+  tabs.querySelectorAll(".chip").forEach(function(b){
+    b.onclick=function(){
+      tabs.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===b)});
+      document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="p-"+b.dataset.t)});
+      if(b.dataset.t==="qr") drawQR();
+    };
+  });
+
+  /* JSON */
+  $("#jsonPretty").onclick=function(){
+    var err=$("#jsonErr"), out=$("#jsonOut");
+    try{ out.textContent=JSON.stringify(JSON.parse($("#jsonIn").value),null,2); err.textContent=""; }
+    catch(e){ err.textContent="不是合法 JSON："+e.message; }
+  };
+  $("#jsonMin").onclick=function(){
+    var err=$("#jsonErr"), out=$("#jsonOut");
+    try{ out.textContent=JSON.stringify(JSON.parse($("#jsonIn").value)); err.textContent=""; }
+    catch(e){ err.textContent="不是合法 JSON："+e.message; }
+  };
+  $("#jsonCopy").onclick=function(){ copyText($("#jsonOut").textContent).then(function(){flash($("#jsonCopy"))},function(){flash($("#jsonCopy"),"复制失败")}); };
+  $("#jsonClear").onclick=function(){ $("#jsonIn").value=""; $("#jsonOut").textContent="结果会显示在这里"; $("#jsonErr").textContent=""; };
+
+  /* 时间戳 */
+  function pad(n){return n<10?'0'+n:''+n}
+  function fmt(ms){
+    var d=new Date(ms);
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' 星期'+'日一二三四五六'[d.getDay()];
+  }
+  function tick(){
+    var ms=Date.now();
+    $("#nowLine").textContent=ms/1000+' 秒 · '+ms+' 毫秒 · '+fmt(ms);
+    $("#dtOut").textContent=Math.floor(ms/1000)+' / '+ms;
+  }
+  tick(); setInterval(tick,1000);
+  $("#tsNow").onclick=function(){ $("#tsIn").value=Math.floor(Date.now()/1000); calcTS(); };
+  $("#dtCopy").onclick=function(){ copyText(Math.floor(Date.now()/1000)+' / '+Date.now()).then(function(){flash($("#dtCopy"))},function(){flash($("#dtCopy"),"失败")}); };
+  function calcTS(){
+    var v=($("#tsIn").value||"").trim().replace(/[^\d]/g,'');
+    var err=$("#tsErr"), out=$("#tsOut");
+    if(!v){ out.value=""; err.textContent=""; return; }
+    if(v.length<12){ out.value=fmt(+v*1000)+' · 按秒'; }
+    else{ out.value=fmt(+v)+' · 按毫秒'; }
+    err.textContent="";
+  }
+  $("#tsCalc").onclick=calcTS;
+  $("#tsIn").addEventListener("input",calcTS);
+
+  /* Base64 */
+  function b64enc(str){
+    var bytes=new TextEncoder().encode(str), bin="";
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(str){
+    var bin=atob(str.replace(/\s+/g,'')), arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(arr);
+  }
+  $("#b64Enc").onclick=function(){
+    try{ $("#b64Out").textContent=b64enc($("#b64In").value); $("#b64Err").textContent=""; }
+    catch(e){ $("#b64Err").textContent="编码失败："+e.message; }
+  };
+  $("#b64Dec").onclick=function(){
+    try{ $("#b64Out").textContent=b64dec($("#b64In").value); $("#b64Err").textContent=""; }
+    catch(e){ $("#b64Err").textContent="解不开，检查是不是合法 Base64"; }
+  };
+  $("#b64Copy").onclick=function(){ copyText($("#b64Out").textContent).then(function(){flash($("#b64Copy"))},function(){flash($("#b64Copy"),"失败")}); };
+
+  /* URL */
+  $("#urlEnc").onclick=function(){
+    try{ $("#urlOut").textContent=encodeURIComponent($("#urlIn").value); $("#urlErr").textContent=""; }
+    catch(e){ $("#urlErr").textContent="编码失败"; }
+  };
+  $("#urlEncPart").onclick=function(){
+    try{
+      var u=new URL($("#urlIn").value.trim(),location.href);
+      u.search=u.search.split('&').map(function(p){
+        if(!p) return p;
+        var i=p.indexOf('='); return i<0?p:p.slice(0,i)+'='+encodeURIComponent(decodeURIComponent(p.slice(i+1)));
+      }).join('&');
+      $("#urlOut").textContent=u.href; $("#urlErr").textContent="";
+    }catch(e){ $("#urlErr").textContent="看起来不是一个完整网址"; }
+  };
+  $("#urlDec").onclick=function(){
+    try{ $("#urlOut").textContent=decodeURIComponent($("#urlIn").value); $("#urlErr").textContent=""; }
+    catch(e){ $("#urlErr").textContent="解不开，可能有单独的反斜杠或 % 号"; }
+  };
+  $("#urlCopy").onclick=function(){ copyText($("#urlOut").textContent).then(function(){flash($("#urlCopy"))},function(){flash($("#urlCopy"),"失败")}); };
+
+  /* 命名 */
+  function words(s){
+    return (s||"").replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_\-\.\s]+/g,' ').trim()
+      .split(' ').filter(Boolean).map(function(w){return w.toLowerCase()});
+  }
+  function renderCase(){
+    var w=words($("#caseIn").value);
+    var box=$("#caseOut");
+    if(!w.length){ box.innerHTML='<div class="sub" style="margin-top:10px">先输入点东西</div>'; return; }
+    var camel=w[0]+w.slice(1).map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join('');
+    var pas=w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1)}).join('');
+    var rows=[
+      ['camelCase',camel],['PascalCase',pas],['snake_case',w.join('_')],
+      ['kebab-case',w.join('-')],['CONSTANT_CASE',w.join('_').toUpperCase()],['中文空格',w.join(' ')]
+    ];
+    box.innerHTML=rows.map(function(r){
+      return '<div class="pair"><b>'+r[0]+'</b><span>'+r[1].replace(/</g,'&lt;')+'</span><button class="mini" data-v="'+r[1].replace(/"/g,'&quot;')+'">复制</button></div>';
+    }).join('');
+    box.querySelectorAll('.mini').forEach(function(b){
+      b.onclick=function(){ copyText(b.dataset.v).then(function(){flash(b)},function(){flash(b,'失败')}); };
+    });
+  }
+  $("#caseGo").onclick=renderCase;
+  $("#caseIn").addEventListener("input",renderCase);
+
+  /* 二维码 */
+  function drawQR(){
+    var txt=($("#qrIn").value||"").trim(), err=$("#qrErr");
+    var cv=$("#qrCanvas"), ctx=cv.getContext('2d');
+    ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+    if(!txt){ err.textContent=""; return; }
+    try{
+      var qr=qrcode(0,'M'); qr.addData(txt); qr.make();
+      var n=qr.getModuleCount(), pad=10, size=cv.width-pad*2, cell=Math.floor(size/n), off=pad+Math.floor((size-cell*n)/2);
+      ctx.fillStyle="#0f172a";
+      for(var r=0;r<n;r++)for(var c=0;c<n;c++) if(qr.isDark(r,c)) ctx.fillRect(off+c*cell,off+r*cell,cell,cell);
+      $("#qrDl").href=cv.toDataURL("image/png");
+      err.textContent=txt.length>600?"内容有点长，可能扫不出来，建议缩短。":"";
+    }catch(e){ err.textContent="生成失败："+e.message; }
+  }
+  $("#qrGo").onclick=drawQR;
+  $("#qrIn").addEventListener("input",function(){ clearTimeout(window.__qT); window.__qT=setTimeout(drawQR,350); });
+  drawQR();
+})();
+</script>
+</body>
+</html>

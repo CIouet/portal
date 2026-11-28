@@ -106,6 +106,8 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 @keyframes pulse{50%{opacity:.45}}
 .hint{font-size:11.5px;color:var(--text-3);margin:2px 0 8px}
 .hint b{color:var(--text-2);font-weight:600}
+.pgo{display:none;font-size:12px;color:var(--primary);font-weight:600;margin:-4px 0 10px}
+.pgo.on{display:block}
 
 /* 弹层 */
 .mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
@@ -153,7 +155,8 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 </div>
 
 <div class="wrap">
-  <div class="hint">打个前缀回车就跳：<b>g</b> → Google，<b>gh</b> → GitHub，<b>b</b> → B站，<b>yt</b> → YouTube，后面跟关键词。</div>
+  <div class="hint">搜索框支持前缀：直接打 <b>g</b> / <b>gh</b> / <b>b</b> / <b>yt</b> / <b>npm</b> 回车去首页，后面加关键词就是站内搜。</div>
+  <div class="pgo" id="pgo"></div>
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="foot">
@@ -219,7 +222,7 @@ function renderChips(){
 function render(){
   renderChips();
   const q=(qEl.value||'').trim().toLowerCase();
-  const prefixed=/^(g|gh|b|yt|npm)\s+/i.test(q);
+  const prefixed=/^(g|gh|b|yt|npm)(?:[\s\u3000]+|$)/i.test(q);
   const list=data.filter(d=>{
     if(filter!=='全部' && (d.cat||'未分类')!==filter) return false;
     if(!q || prefixed) return true;
@@ -227,10 +230,18 @@ function render(){
   });
   listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
   count.textContent=data.length;
-  const cnt=$('count');
-  if(prefixed && cnt){
+  const pgo=$('pgo');
+  if(pgo){
     const map={g:'Google',gh:'GitHub',b:'B站',yt:'YouTube',npm:'npm'};
-    cnt.textContent=map[(q.match(/^(gh|g|b|yt|npm)\s+/i)||[])[1].toLowerCase()]||data.length;
+    const mm=q.match(/^(gh|g|b|yt|npm)(?:[\s\u3000]+(.*))?$/i);
+    if(mm){
+      const nm=map[mm[1].toLowerCase()], t=(mm[2]||'').trim();
+      pgo.textContent='回车'+(t?'在 '+nm+' 搜「'+t+'」':'打开 '+nm+' 首页');
+      pgo.className='pgo on';
+    }else{
+      pgo.className='pgo';
+      pgo.textContent='';
+    }
   }
   listEl.querySelectorAll('[data-st]').forEach(function(e){
     const v=ST[e.dataset.st];
@@ -298,21 +309,30 @@ async function checkAll(){
 
 qEl.oninput=render;
 qEl.addEventListener('keydown', function(e){
-  if(e.key!=='Enter') return;
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return;
   var v=(qEl.value||'').trim();
-  var m=v.match(/^(g|gh|b|yt|npm)\s+(.+)$/i);
+  var m=v.match(/^(g|gh|b|yt|npm)(?:[\s\u3000]+(.*))?$/i);
   if(!m) return;
-  var key=m[1].toLowerCase(), term=encodeURIComponent(m[2].trim());
-  var map={
+  var key=m[1].toLowerCase(), term=encodeURIComponent((m[2]||'').trim());
+  var home={
+    g:'https://www.google.com/',
+    gh:'https://github.com/',
+    b:'https://search.bilibili.com/',
+    yt:'https://www.youtube.com/',
+    npm:'https://www.npmjs.com/'
+  };
+  var search={
     g:'https://www.google.com/search?q=',
     gh:'https://github.com/search?type=repositories&q=',
     b:'https://search.bilibili.com/all?keyword=',
     yt:'https://www.youtube.com/results?search_query=',
     npm:'https://www.npmjs.com/search?q='
   };
-  if(!map[key]) return;
+  if(!home[key]) return;
   e.preventDefault();
-  window.open(map[key]+term,'_blank','noopener');
+  var url=term?search[key]+term:home[key];
+  var w=window.open(url,'_blank','noopener');
+  if(!w) location.href=url;
 });
 
 var ghDot=$('ghDot');

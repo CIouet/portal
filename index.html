@@ -98,6 +98,15 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 .st em{font-style:normal}
 .empty{padding:60px 0;text-align:center;color:var(--text-3);font-size:14px}
 
+/* GitHub 状态灯 */
+.icon-btn.gh span{width:9px;height:9px;border-radius:50%;background:#9aa4b2;display:block;transition:.2s}
+.icon-btn.gh.ok span{background:#12a150;box-shadow:0 0 0 3px rgba(18,161,80,.16)}
+.icon-btn.gh.bad span{background:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.16)}
+.icon-btn.gh.checking span{background:#c58a00;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.hint{font-size:11.5px;color:var(--text-3);margin:2px 0 8px}
+.hint b{color:var(--text-2);font-weight:600}
+
 /* 弹层 */
 .mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
   display:none;place-items:center;z-index:40;padding:18px}
@@ -137,17 +146,19 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
       <span class="kbd">/</span>
     </div>
     <div class="spacer"></div>
+    <button class="icon-btn gh checking" id="ghDot" title="GitHub 连通状态，点击重测"><span></span></button>
     <button class="icon-btn" id="check" title="重新检测各站是否可达">⟳</button>
     <button class="icon-btn" id="theme" title="切换主题">🌙</button>
   </div>
 </div>
 
 <div class="wrap">
+  <div class="hint">回车直达：<b>g</b> Google · <b>gh</b> GitHub · <b>b</b> B站 · <b>yt</b> YouTube（先打前缀，再打关键词）</div>
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="foot">
     共 <b id="count">0</b> 个入口 · 都是我自己做的站 ·
-    看看 <a href="software.html">软件库</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
+    看看 <a href="software.html">软件库</a> · <a href="games.html">游戏资源</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
   </div>
 </div>
 
@@ -156,6 +167,7 @@ const KEY='portal.nav.v1';
 const SEED=[
 {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站',c1:'#4f63e8',c2:'#7c5cf5',icon:'FAV'},
 {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站',c1:'#7c5cf5',c2:'#a855f7',icon:'BOX'},
+{name:'游戏资源',url:'games.html',cat:'作品',desc:'我攒的游戏本体、整合包和小工具，版本和来源都写清楚',tag:'游戏',c1:'#f59e0b',c2:'#ef5350',icon:'GAME'},
 {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub',c1:'#24292f',c2:'#57606a',icon:'GH'},
 {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee',c1:'#c31f26',c2:'#e5484d',icon:'CLOUD'},
 {name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序',tag:'时间线',c1:'#0d9488',c2:'#12a150',icon:'CLOCK'},
@@ -167,9 +179,10 @@ const ICONS={
   gh:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
   cloud:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><path d="M7 18h10a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 6.8 9.6A4.3 4.3 0 0 0 7 18z" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+  game:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="2.6" y="7.6" width="18.8" height="9" rx="4.5"/><path d="M7 14v-4M5 12h4"/><circle cx="16.3" cy="10.5" r="1.1" fill="#fff"/><circle cx="18.4" cy="13.2" r="1.1" fill="#fff"/></svg>',
   info:'<svg viewBox="0 0 24 24" fill="#fff" stroke="none"><circle cx="12" cy="12" r="8.6" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 10.4v6" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="7.5" r="1.1" fill="#fff"/></svg>'
 };
-const ICON_KEYS={FAV:'fav',BOX:'box',GH:'gh',CLOUD:'cloud',CLOCK:'clock',INFO:'info'};
+const ICON_KEYS={FAV:'fav',BOX:'box',GH:'gh',CLOUD:'cloud',CLOCK:'clock',INFO:'info',GAME:'game'};
 const $=id=>document.getElementById(id);
 const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q');
 let data=load(), filter='全部';
@@ -206,13 +219,19 @@ function renderChips(){
 function render(){
   renderChips();
   const q=(qEl.value||'').trim().toLowerCase();
+  const prefixed=/^(g|gh|b|yt|npm)\s+/i.test(q);
   const list=data.filter(d=>{
     if(filter!=='全部' && (d.cat||'未分类')!==filter) return false;
-    if(!q) return true;
+    if(!q || prefixed) return true;
     return (d.name+' '+d.url+' '+(d.desc||'')+' '+(d.cat||'')).toLowerCase().includes(q)
   });
   listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
   count.textContent=data.length;
+  const cnt=$('count');
+  if(prefixed && cnt){
+    const map={g:'Google',gh:'GitHub',b:'B站',yt:'YouTube',npm:'npm'};
+    cnt.textContent=map[(q.match(/^(gh|g|b|yt|npm)\s+/i)||[])[1].toLowerCase()]||data.length;
+  }
   listEl.querySelectorAll('[data-st]').forEach(function(e){
     const v=ST[e.dataset.st];
     if(v){ e.className='st '+v[0]; e.innerHTML='<i></i><em>'+v[1]+'</em>'; }
@@ -278,6 +297,38 @@ async function checkAll(){
 }
 
 qEl.oninput=render;
+qEl.addEventListener('keydown', function(e){
+  if(e.key!=='Enter') return;
+  var v=(qEl.value||'').trim();
+  var m=v.match(/^(g|gh|b|yt|npm)\s+(.+)$/i);
+  if(!m) return;
+  var key=m[1].toLowerCase(), term=encodeURIComponent(m[2].trim());
+  var map={
+    g:'https://www.google.com/search?q=',
+    gh:'https://github.com/search?type=repositories&q=',
+    b:'https://search.bilibili.com/all?keyword=',
+    yt:'https://www.youtube.com/results?search_query=',
+    npm:'https://www.npmjs.com/search?q='
+  };
+  if(!map[key]) return;
+  e.preventDefault();
+  window.open(map[key]+term,'_blank','noopener');
+});
+
+var ghDot=$('ghDot');
+async function ghCheck(){
+  if(!ghDot) return 'fail';
+  ghDot.className='icon-btn gh checking';
+  var r=await probe('https://github.com/');
+  ghDot.className='icon-btn gh '+(r==='ok'?'ok':'bad');
+  ghDot.title=r==='ok'?'GitHub 现在通着，点击重测':'GitHub 现在打不开，点击重测';
+  return r;
+}
+if(ghDot){
+  ghDot.onclick=function(){ ghCheck(); };
+  ghCheck();
+  setInterval(ghCheck, 1000*60*5);
+}
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&document.activeElement!==qEl){e.preventDefault();qEl.focus()}
 });

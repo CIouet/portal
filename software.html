@@ -118,6 +118,10 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 .dlg-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;
   background:rgba(255,255,255,.18);color:#fff;font-size:15px}
 .dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
+.dlrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surface-2)}
+.dlrow b{font-size:13px;white-space:nowrap}
+.dlrow .sz{font-size:11.5px;color:var(--text-3);flex:1}
+.dlrow .btn{padding:6px 12px;font-size:12px;flex:0 0 auto}
 .dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
   border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(0,0,0,.04)}
 .dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
@@ -133,6 +137,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   .brand small{display:none}.search{max-width:none}
   .grid{grid-template-columns:1fr}
 }
+.dlg-b .bar{position:static!important;bottom:auto!important;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);box-shadow:none}
 </style>
 </head>
 <body>
@@ -213,6 +218,11 @@ const APPS=[
            '只对桌面聊天软件有效（QQ / 微信窗口），靠模拟键盘+剪贴板，不进游戏',
            '发送前备份剪贴板、发完还原；你在动键鼠时会让开，不抢焦点'],
     dl:'files/quqi-toolbox-2026-11-28.zip',
+    dls:[
+      {t:'普通版 exe（.NET 4.x）',short:'普通版',f:'files/quqi-toolbox.exe',sz:'272 KB'},
+      {t:'Win7 版 exe（.NET 2.0/3.5）',short:'Win7 版',f:'files/quqi-toolbox-win7.exe',sz:'272 KB'},
+      {t:'自动发言说明',short:'说明',f:'files/quqi-toolbox-readme.txt',sz:'3 KB'}
+    ],
     changelog:[
       ['2026-11-28','自动发言去掉关键词应答，只留曲奇聊天定时发送（QQ/微信不写聊天文件，留着只会像坏了）'],
       ['2026-11-28','新增防打扰：目标不在前台且你 0.9 秒内动过键鼠就延后 1.5 秒，最多试 6 次'],
@@ -287,7 +297,7 @@ function render(){
       <div class="note">更新：${esc(a.date)}</div>
       <div class="bar">
         <button class="btn ghost" data-detail="${i}">详情</button>
-        <a class="btn" href="${esc(a.dl)}" download>下载</a>
+        ${(a.dls&&a.dls.length)?a.dls.slice(0,2).map(d=>`<a class="btn" href="${esc(d.f)}" download title="下载${esc(d.t)}">↓ ${esc(d.short||d.t)}</a>`).join(''):`<a class="btn" href="${esc(a.dl)}" download>下载</a>`}
       </div>
     </article>`
   }).join(''):'<div class="empty" style="grid-column:1/-1">没有匹配的软件</div>';
@@ -309,9 +319,10 @@ function openDetail(i){
       <ul class="feats">${a.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
       <h4>更新记录</h4>
       <ul class="chlog">${a.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>
+      ${(a.dls&&a.dls.length)?`<h4>下载哪个</h4>${a.dls.map(d=>`<div class="dlrow"><b>${esc(d.t)}</b><span class="sz">${esc(d.sz||'')}</span><a class="btn" href="${esc(d.f)}" download>下载</a></div>`).join('')}`:''}
       <p class="note" style="margin-top:14px">下载的是原始文件，Windows 可能提示"不常下载"，点"保留"即可。</p>
       <div class="bar" style="margin-top:14px">
-        <a class="btn" href="${esc(a.dl)}" download style="flex:1;text-align:center">下载 ${esc(a.ver)}</a>
+        ${(a.dls&&a.dls.length)?`<a class="btn ghost" href="${esc(a.dl)}" download style="flex:1;text-align:center">整包下载</a>`:`<a class="btn" href="${esc(a.dl)}" download style="flex:1;text-align:center">下载 ${esc(a.ver)}</a>`}
       </div>
     </div>`;
   mask.classList.add('on');

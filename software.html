@@ -180,12 +180,13 @@ const GH_MARK = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .297c-6.63 0-
 
 const APPS=[
   {
-    name:'GitHub 工具箱', ver:'v8', size:'97 KB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
+    name:'GitHub 工具箱', ver:'v9', size:'161 KB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
     date:'2026-11-28', status:'可用', icon:GH_MARK,
-    desc:'一键给 GitHub 加速：测速挑最快 IP 写进 hosts，随时一键还原。只有一个 exe，不用安装。',
-    feats:['测速挑最快 IP，只改 GitHub 的 8 个域名','还原时只删自己的条目，你加的 hosts 行不动','可选最小化到托盘，双击图标恢复','界面自带运行记录，每个域名多少毫秒都看得到'],
+    desc:'一键给 GitHub 加速：测速挑最快 IP 写进 hosts，随时一键还原；还能定时自检、慢了自动换。只有一个 exe，不用安装。',
+    feats:['定时自检：每 60 分钟重测一遍，慢了自动换成更快的 IP','测速挑最快 IP，只改 GitHub 的 8 个域名','还原时只删自己的条目，你加的 hosts 行不动','可选最小化到托盘，双击图标恢复','界面自带运行记录，每个域名多少毫秒都看得到'],
     dl:'files/GitHubToolbox.exe',
     changelog:[
+      ['v9','新加定时自检：每 60 分钟重测，IP 变慢自动换；开关记在注册表'],
       ['v8','换成 GitHub 官方标记图标；系统代理功能整块删除，只保留加速'],
       ['v7','界面由两卡片改成一整张，新增「打开 GitHub」按钮'],
       ['v6','新增「最小化到托盘」，勾选后记住'],
@@ -222,7 +223,7 @@ const APPS=[
 
 const UPDATES=[
   {app:2,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'},
-  {app:0,ver:'v8',when:'今天 19:40',txt:'图标换成 GitHub 官方标记；系统代理整块删除，窗口和任务栏也改用新图标'},
+  {app:0,ver:'v9',when:'今天 03:20',txt:'新加定时自检，每 60 分钟重测一次，慢了自动换 IP'},
   {app:0,ver:'v7',when:'今天 19:25',txt:'加速卡片改成整行，新增「打开 GitHub」按钮'},
   {app:0,ver:'v6',when:'今天 18:31',txt:'新增「最小化到托盘」，勾选后记住'},
   {app:0,ver:'v5',when:'今天 18:24',txt:'修卡死：去掉脚本末尾的等待回车；测速按 IP 去重'},

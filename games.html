@@ -154,12 +154,12 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 <div class="wrap">
   <div class="hero">
     <h1>游戏资源</h1>
-    <p>我自己在用的游戏本体、整合包和小工具。每条都写清版本、平台和来源，链接直给，不用绕。</p>
+    <p>我自己在用的游戏本体、整合包和小工具。每条都写清版本、平台和来源，点开就能下。</p>
   </div>
 
   <div class="how" id="how">
     <b>这里怎么加东西</b>
-    <p>跟我说一句就行：<code>名字 + 版本 + 平台 + 网盘链接</code>，我会按统一格式排进来，顺便写清能不能联机、多大、适不适合低配。</p>
+    <p>先是曲奇的两样：聊天模组和桌面工具箱。还想要别的，跟我说 <code>名字 + 版本 + 平台 + 链接</code> 就行，我按同样格式排进来。</p>
   </div>
 
   <div class="chips" id="chips"></div>
@@ -175,23 +175,52 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 <script>
 /* 想加一条资源，就往 GAMES 里加一项；字段都有注释，缺的可以留空 */
 const GAMES=[
-  /*
   {
-    name:'示例：某某整合包',         // 资源名
-    ver:'v1.20.1',                  // 版本
-    size:'1.2 GB',                  // 大小
-    plat:'Windows',                 // 平台
-    cat:'整合包',                    // 分类：单机 / 联机 / 整合包 / 工具
-    date:'2026-11-28',              // 更新日期
-    status:'可用',                   // 可用 / 失效 / 整理中
-    icon:'',                        // 留空用名字首字，也可以放 emoji 或图片地址
-    desc:'一句话说清这是什么、适合谁。',
-    feats:['包含什么','怎么装','注意什么'],
-    link:'https://pan.baidu.com/s/xxxx',  // 网盘或直链
-    code:'abcd',                    // 提取码，没有就留空
-    changelog:[['2026-11-28','第一次放上来']]
+    name:'曲奇聊天 Quqi Chat',
+    ver:'1.1.12',
+    size:'118 KB',
+    plat:'Minecraft 1.21.11 / 26.x · Fabric',
+    cat:'模组',
+    date:'2026-11-28',
+    status:'可用',
+    icon:'🐱',
+    desc:'客户端 Fabric 模组：聊天喵化（我→本喵、你→主人、句尾加喵）、定时自动发言、关键词应答。设置面板分三页，按 K 打开。',
+    feats:[
+      '两个 jar：1.21.11 一个、26.1/26.2/26.3 通用一个，按版本挑一个丢进 mods',
+      '依赖 Fabric API（1.21.11 用 0.141.6+；26.x 用 0.19.5），可选装 Mod Menu 才能点齿轮进设置',
+      '配置在 config/quqi-chat.txt 与 config/quqi-chat-halo.txt，手改存盘即生效',
+      '本机编译通过、没在真机跑过；出问题把 latest.log 里 quqi_chat 那几行发我'
+    ],
+    link:'files/quqi-chat-1.1.12.zip',
+    code:'',
+    changelog:[
+      ['2026-11-28','1.1.12：应答不再等 tick，聊天回调回主线程执行，修掉偶发丢消息；每 tick 最多发 3 条防刷屏'],
+      ['2026-11-28','1.1.11：撤销全屏面板，回到居中 430×330；1.1.5 修 “Can only blur once per frame” 崩溃、补图标和日志']
+    ]
+  },
+  {
+    name:'曲奇工具箱',
+    ver:'2026-11-28',
+    size:'477 KB',
+    plat:'Windows 7 / 8.1 / 10 / 11',
+    cat:'工具',
+    date:'2026-11-28',
+    status:'可用',
+    icon:'🧰',
+    desc:'桌面小工具：回车喵化 + 定时自动发言（曲奇聊天）。能最小化到托盘继续跑、开机自启，只允许开一个实例。',
+    feats:[
+      '两个 exe：通用版（.NET 4.x）、曲奇工具箱_Win7版.exe（.NET 2.0/3.5），Win8.1 及以下用后者',
+      '自动发言支持单条和最多 8 组消息组，每组最多 12 条，各自算间隔',
+      '只对桌面聊天软件有效（QQ / 微信这类窗口），靠模拟键盘+剪贴板，不进游戏、不按 T',
+      '配置在 %APPDATA%\\QuqiToolbox\\config.txt，和喵化设置同一个文件'
+    ],
+    link:'files/quqi-toolbox-2026-11-28.zip',
+    code:'',
+    changelog:[
+      ['2026-11-28','自动发言去掉关键词应答，只留曲奇聊天定时发送；发送前备份剪贴板文字，发完还原'],
+      ['2026-11-28','防打扰：目标不在前台且你 0.9 秒内动过键鼠就延后 1.5 秒再发，最多试 6 次']
+    ]
   }
-  */
 ];
 
 let filter='全部';
@@ -280,7 +309,7 @@ function openDetail(i){
       <p class="desc" style="margin-bottom:8px">${esc(g.desc||'')}</p>
       ${(g.feats&&g.feats.length)?`<h4>里面有什么</h4><ul class="feats">${g.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>`:''}
       <h4>提取方式</h4>
-      <p class="note">${g.link?'点下面的按钮打开网盘或来源页'+(g.code?`，提取码 <b>${esc(g.code)}</b>`:'')+'。':''}大文件建议先转存再下载，避免链接被限速。</p>
+      <p class="note">${g.link?(g.link.indexOf('files/')===0?'点下面的按钮直接下载压缩包，不用提取码。':'点下面的按钮打开网盘或来源页'+(g.code?`，提取码 <b>${esc(g.code)}</b>`:'')+'。'):'还没放链接，等我补上。'}</p>
       ${(g.changelog&&g.changelog.length)?`<h4>更新记录</h4><ul class="chlog">${g.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>`:''}
       <div class="bar">
         <a class="btn" href="${esc(g.link||'#')}" ${g.link?'target="_blank" rel="noopener"':''} style="flex:1;text-align:center">打开链接</a>

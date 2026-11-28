@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>更新记录 · 我做过什么</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f63e8'/%3E%3Cstop offset='1' stop-color='%237c5cf5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M32 14a10 10 0 1 0 0 20a10 10 0 1 0 0-20z' fill='%23fff'/%3E%3Cpath d='M16 52c0-8 7-13 16-13s16 5 16 13z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f9;--surface:#fff;--surface-2:#f8f9fc;
+  --line:rgba(17,24,39,.08);--line-strong:rgba(17,24,39,.14);
+  --text:#141821;--text-2:#5b6478;--text-3:#8a93a6;
+  --primary:#4f63e8;--primary-2:#7c5cf5;--primary-soft:rgba(79,99,232,.10);
+  --danger:#e5484d;--ok:#12a150;--warn:#d98324;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06);
+  --shadow-lg:0 24px 60px rgba(16,24,40,.16);
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0b0d12;--surface:#151922;--surface-2:#1b202b;
+  --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.16);
+  --text:#eef1f7;--text-2:#a3adc0;--text-3:#7b859a;
+  --primary:#7f8dff;--primary-2:#a78bfa;--primary-soft:rgba(127,141,255,.14);
+  --danger:#ff6b6b;--ok:#3ddc97;--warn:#f0b45e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);
+  display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 6px 16px rgba(79,99,232,.35)}
+.brand b{font-size:16px}
+.brand small{display:block;font-size:11px;color:var(--text-3);line-height:1.1;margin-top:2px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:0 12px;height:38px;max-width:400px}
+.search:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.search svg{flex:none;opacity:.5}
+.search input{flex:1;border:0;background:transparent;outline:none;height:100%;font-size:14px}
+.spacer{flex:1}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.btn{border:0;border-radius:11px;padding:9px 14px;font-weight:600;cursor:pointer;transition:.15s;
+  background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;box-shadow:0 6px 18px rgba(79,99,232,.28);white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--surface-2)}
+
+.hero{padding:34px 0 6px}
+.hero h1{font-size:26px;margin:0 0 6px;letter-spacing:-.2px}
+.hero p{margin:0;color:var(--text-2);font-size:14px}
+
+.upd{margin:20px 0 2px}
+.upd-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.upd-h b{font-size:13px;color:var(--text-3);letter-spacing:.4px;font-weight:600}
+.upd-h span{font-size:11.5px;color:var(--text-3);opacity:.8}
+.upd-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.upd-card{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;cursor:pointer;
+  transition:.16s;box-shadow:var(--shadow)}
+.upd-card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+.upd-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-3)}
+.upd-ver{color:var(--primary);font-weight:700;font-size:12px}
+.upd-name{font-size:13.5px;font-weight:650;margin-top:5px}
+.upd-txt{font-size:12.5px;color:var(--text-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--primary-soft);border-color:transparent;color:var(--primary);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.head{display:flex;gap:14px;align-items:center}
+.ico{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,#5660f6,#9a5af3);box-shadow:0 8px 20px rgba(90,96,246,.28);overflow:hidden}
+.ico svg{width:32px;height:32px}
+.ico img{width:100%;height:100%}
+.head h3{margin:0;font-size:16px;font-weight:700}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.pill.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.desc{font-size:13px;color:var(--text-2);margin:0}
+.feats{margin:0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
+.feats li{margin:2px 0}
+.bar{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.bar .btn{flex:1;text-align:center;padding:10px 12px;font-size:13.5px}
+.note{font-size:11.5px;color:var(--text-3)}
+.empty{padding:60px 0;text-align:center;color:var(--text-3)}
+
+.mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
+  display:none;place-items:center;z-index:40;padding:18px;overflow:auto}
+.mask.on{display:grid}
+.dlg{width:min(560px,100%);background:var(--surface);border-radius:20px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);overflow:hidden}
+.dlg-h{padding:20px 22px;background:linear-gradient(135deg,#4f63e8,#7c5cf5);color:#fff;position:relative}
+.dlg-h h3{margin:0;font-size:18px}
+.dlg-h p{margin:4px 0 0;font-size:12.5px;opacity:.85}
+.dlg-x{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:9px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.18);color:#fff;font-size:15px}
+.dlg-b{padding:20px 22px 22px;max-height:min(66vh,560px);overflow:auto}
+.dlg-b .bar{position:sticky;bottom:-22px;background:var(--surface);padding:12px 22px 14px;margin:14px -22px -22px;
+  border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(0,0,0,.04)}
+.dlg-b h4{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:600}
+.dlg-b h4:first-child{margin-top:0}
+.chlog{list-style:none;margin:0;padding:0;font-size:13px}
+.chlog li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.chlog li:last-child{border:0}
+.chlog b{flex:none;color:var(--primary);font-weight:600;min-width:44px}
+.chlog span{color:var(--text-2)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 26px}
+.foot a{color:var(--primary)}
+@media (max-width:720px){
+  .brand small{display:none}.search{max-width:none}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+
+<style>
+.tl{position:relative;padding:8px 0 10px}
+.tl:before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.day{font-size:12px;color:var(--text-3);font-weight:600;letter-spacing:.5px;margin:26px 0 12px;padding-left:34px;position:relative}
+.node{position:relative;padding-left:34px;margin-bottom:16px}
+.node:before{content:'';position:absolute;left:4px;top:16px;width:12px;height:12px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 12%,transparent)}
+.node .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow);transition:.16s}
+.node .box:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.node .hd{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3)}
+.node .ver{background:var(--primary-soft);color:var(--primary);border-radius:7px;padding:1px 7px;font-weight:700;font-size:11.5px}
+.node h3{margin:6px 0 3px;font-size:15px;font-weight:650}
+.node p{margin:0;font-size:12.8px;color:var(--text-2)}
+.node ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--text-2)}
+.node li{margin:2px 0}
+.note{font-size:12.5px;color:var(--text-3);padding:14px 0 30px;padding-left:34px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">更</div>
+      <div><b>更新记录</b><small>每一版改了什么，都在这</small></div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="index.html">导航站</a>
+    <a class="btn ghost" href="software.html">软件库</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1 style="margin:0 0 6px;font-size:26px;font-weight:750">更新记录</h1>
+    <p style="margin:0;font-size:13.6px;color:var(--text-2)">按时间倒序。修了什么坑、改了什么体验，都写清楚，方便回头查「上一版到底啥样」。</p>
+  </div>
+  <div class="tl">
+    <div class="day">2026-11-28 · 今天</div>
+    <div class="node"><div class="box">
+      <div class="hd"><span class="ver">v8</span><span>19:40 · GitHub 工具箱</span></div>
+      <h3>修复：打开后图标回到旧书签</h3>
+      <ul><li>窗口和任务栏不再依赖系统图标缓存，启动时直接从 exe 内取图标</li><li>同时把软件库加了“最近更新”区块</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span class="ver">v7</span><span>19:25 · GitHub 工具箱</span></div>
+      <h3>删掉整个系统代理功能</h3>
+      <ul><li>窗口里再做不出“代理端口”那栏，加速只写 hosts</li><li>加速卡片改整行，新增“打开 GitHub”按钮</li><li>图标换成 GitHub 官方标记（8 个尺寸）</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span class="ver">v6</span><span>18:31 · GitHub 工具箱</span></div>
+      <h3>加上“最小化到托盘”</h3>
+      <ul><li>勾选后点“–”窗口消失、进程留着，双击托盘图标恢复</li><li>托盘右键可显示或退出，“×”仍是真退出</li><li>勾选状态记在注册表，下次打开还生效</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span class="ver">v5</span><span>18:24 · GitHub 工具箱</span></div>
+      <h3>修掉“处理中”卡三分钟</h3>
+      <ul><li>根因是脚本末尾等回车，隐藏窗口里永远等不到，改成 -NoPause</li><li>测速按 IP 去重，超时 900ms 降到 700ms</li><li>实测还原 1 秒、加速 7~8 秒</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>18:20 · 软件库</span></div>
+      <h3>软件库上线</h3>
+      <ul><li>2 个软件、版本/大小/平台/状态、详情弹层里有能做什么和更新记录</li><li>下载按钮直连 files/ 目录</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>18:12 · 导航站</span></div>
+      <h3>导航站上线</h3>
+      <ul><li>把做过的站收在一页，带搜索和分类</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>17:50 · 网址收藏夹</span></div>
+      <h3>网址收藏夹更新</h3>
+      <ul><li>卡片/列表双视图、云同步面板、隐私空间、深色主题、五语切换</li></ul>
+    </div></div>
+    <div class="note">更早的 v2–v4（崩溃修复、无边框圆角窗口）没留具体时间，只记得是连续改了几版。</div>
+  </div>
+</div>
+
+<div class="wrap"><div class="foot">看看 <a href="software.html">软件库</a> · 回 <a href="index.html">导航站</a></div></div>
+<script>
+const themeBtn=document.getElementById('theme');
+function setTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('portal.theme',t)}catch(e){}}
+themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
+</script>
+</body>
+</html>

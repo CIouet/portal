@@ -193,6 +193,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>06:25 · GitHub 工具箱 v10</span></div>
+      <h3>新增「网络选路」：DNS 择优 + IP 择优</h3>
+      <ul><li>主界面多一个「网络选路」按钮，弹出独立面板，不影响原来的 GitHub 加速</li><li>4 个公共 DNS（阿里/腾讯/114/百度）逐个解析同一域名，按响应毫秒选最快，换到系统网卡上</li><li>再把解析出的 IP 逐个连 443 测速，最快那条写进 hosts 的「# route-accel」标记段</li><li>「还原」一次恢复原 DNS 和 hosts；原 DNS 记在注册表，重开也还在</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
       <div class="hd"><span>05:05 · GitHub 工具箱 v9</span></div>
       <h3>换成带版本号的文件名</h3>
       <ul><li>exe 换成 GitHubToolbox-v9.exe 下载，避免和旧文件同名</li><li>Windows 会按文件名缓存图标，同名会一直显示旧书签图标</li><li>图标本身没坏：exe 里 16–256 八种尺寸都是新的 GitHub 标记</li></ul>

@@ -193,6 +193,11 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-11-29 · 今天</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>07:42 · 在线工具</span></div>
+      <h3>MC 崩溃分析器能直接点名冲突模组了</h3>
+      <ul><li>支持一次选多个文件：crash-report 和 latest.log 一起读，后者里的 @Redirect conflict 行才是定位“谁和谁抢注入点”的关键</li><li>新增冲突识别：直接写出两个模组名，并给出先禁用哪一个；证据保留原始日志行</li><li>只扫崩溃段和关键冲突行，收紧显卡/缺类规则，减少系统 DLL 和无关警告的误报；只有 crash-report 时会提示补 latest.log</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
       <div class="hd"><span>07:25 · 在线工具</span></div>
       <h3>七个工具拆成真正独立的单页</h3>
       <ul><li>原来一条标签栏里挤着 JSON、时间戳、Base64、URL、命名、二维码、MC 崩溃，现在各占一页，各带一套样式和脚本</li><li>在线工具首页只做卡片入口；进入后就是这一页自己的内容，不跳其他工具，也没有回入口的链接</li><li>功能不变，仍然全程浏览器本地算，不联网、不上传</li></ul>

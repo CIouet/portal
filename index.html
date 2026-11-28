@@ -106,8 +106,6 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 @keyframes pulse{50%{opacity:.45}}
 .hint{font-size:11.5px;color:var(--text-3);margin:2px 0 8px}
 .hint b{color:var(--text-2);font-weight:600}
-.pgo{display:none;font-size:12px;color:var(--primary);font-weight:600;margin:8px 0 4px}
-.pgo.on{display:block}
 .intro{font-size:13px;line-height:1.85;color:var(--text-2);margin:14px 0 2px;padding-left:11px;
   border-left:2px solid var(--primary)}
 .intro b{color:var(--text-2);font-weight:600}
@@ -160,9 +158,8 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 <div class="wrap">
   <div class="intro">
     这里收着我做过的网站，按作品、账号、本站分三组，点卡片直达。<br>
-    右上角的小绿灯是 GitHub 通不通；搜索框打 <b>g</b>、<b>gh</b> 这类前缀回车，也能直接去对应的站。
+    右上角的小绿灯是 GitHub 通不通。
   </div>
-  <div class="pgo" id="pgo"></div>
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="foot">
@@ -228,27 +225,13 @@ function renderChips(){
 function render(){
   renderChips();
   const q=(qEl.value||'').trim().toLowerCase();
-  const prefixed=/^(g|gh|b|yt|npm)(?:[\s\u3000]+|$)/i.test(q);
   const list=data.filter(d=>{
     if(filter!=='全部' && (d.cat||'未分类')!==filter) return false;
-    if(!q || prefixed) return true;
+    if(!q) return true;
     return (d.name+' '+d.url+' '+(d.desc||'')+' '+(d.cat||'')).toLowerCase().includes(q)
   });
   listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
   count.textContent=data.length;
-  const pgo=$('pgo');
-  if(pgo){
-    const map={g:'Google',gh:'GitHub',b:'B站',yt:'YouTube',npm:'npm'};
-    const mm=q.match(/^(gh|g|b|yt|npm)(?:[\s\u3000]+(.*))?$/i);
-    if(mm){
-      const nm=map[mm[1].toLowerCase()], t=(mm[2]||'').trim();
-      pgo.textContent='回车'+(t?'在 '+nm+' 搜「'+t+'」':'打开 '+nm+' 首页');
-      pgo.className='pgo on';
-    }else{
-      pgo.className='pgo';
-      pgo.textContent='';
-    }
-  }
   listEl.querySelectorAll('[data-st]').forEach(function(e){
     const v=ST[e.dataset.st];
     if(v){ e.className='st '+v[0]; e.innerHTML='<i></i><em>'+v[1]+'</em>'; }
@@ -313,34 +296,8 @@ async function checkAll(){
   await Promise.all(jobs);
 }
 
-var GO_HOME={
-  g:'https://www.google.com/',
-  gh:'https://github.com/',
-  b:'https://search.bilibili.com/',
-  yt:'https://www.youtube.com/',
-  npm:'https://www.npmjs.com/'
-};
 qEl.oninput=render;
-qEl.addEventListener('keydown', function(e){
-  if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return;
-  var v=(qEl.value||'').trim();
-  var m=v.match(/^(g|gh|b|yt|npm)(?:[\s\u3000]+(.*))?$/i);
-  if(!m) return;
-  var key=m[1].toLowerCase(), term=encodeURIComponent((m[2]||'').trim());
-  var home=GO_HOME;
-  var search={
-    g:'https://www.google.com/search?q=',
-    gh:'https://github.com/search?type=repositories&q=',
-    b:'https://search.bilibili.com/all?keyword=',
-    yt:'https://www.youtube.com/results?search_query=',
-    npm:'https://www.npmjs.com/search?q='
-  };
-  if(!home[key]) return;
-  e.preventDefault();
-  var url=term?search[key]+term:home[key];
-  var w=window.open(url,'_blank','noopener');
-  if(!w) location.href=url;
-});
+
 
 var ghDot=$('ghDot');
 async function ghCheck(){

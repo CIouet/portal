@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>MC 崩溃分析 · 在线工具</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230ea5e9'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M22 44l10-26 10 26M26 36h12' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f6fb;--surface:#fff;--surface-2:#f0f2f8;--text:#141a2b;--text-2:#55617a;--text-3:#8b95a8;
+  --line:#e3e7f0;--line-strong:#cfd6e6;--primary:#0ea5e9;--primary-2:#10b981;--soft:rgba(14,165,233,.12);
+  --shadow:0 12px 32px rgba(20,26,43,.09);
+}
+html[data-theme="dark"]{
+  --bg:#0e1117;--surface:#161b24;--surface-2:#1d232e;--text:#eef2f9;--text-2:#a9b3c6;--text-3:#7c8699;
+  --line:#252d3a;--line-strong:#334052;--soft:rgba(14,165,233,.18);
+  --shadow:0 12px 32px rgba(0,0,0,.4);
+}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+a{color:var(--primary);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:700;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 6px 16px rgba(14,165,233,.3)}
+.brand b{font-size:15px}
+.brand small{display:block;color:var(--text-3);font-size:11.5px}
+.spacer{flex:1}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+  color:var(--text-2);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:.15s}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--text)}
+.hero{padding:34px 0 8px}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:-.3px}
+.hero p{margin:0;color:var(--text-2);font-size:13.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;
+  color:var(--text-2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--soft);border-color:transparent;color:var(--primary);font-weight:650}
+.panel{display:none;margin:14px 0 10px}
+.panel.on{display:block}
+.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:15px}
+.card .sub{color:var(--text-3);font-size:12px;margin:0 0 12px}
+textarea,input[type=text],input[type=datetime-local]{width:100%;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--text);border-radius:11px;padding:11px 12px;font-size:13px;outline:none;transition:.15s;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+textarea:focus,input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--soft);background:var(--surface)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:10px;padding:8px 14px;
+  font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--line-strong);color:var(--text)}
+.btn.main{border-color:transparent;color:#fff;font-weight:600;background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  box-shadow:0 6px 16px rgba(14,165,233,.24)}
+.out{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:12px;
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;
+  max-height:340px;overflow:auto;color:var(--text-2)}
+.err{color:#e5484d;font-size:12px;margin-top:8px;min-height:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.label{font-size:12px;color:var(--text-3);margin:12px 0 5px}
+.pair{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin-top:8px;background:var(--surface-2)}
+.pair b{flex:none;width:112px;font-size:12px;color:var(--text-3);font-weight:600}
+.pair span{flex:1;min-width:0;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.pair .mini{border:0;background:transparent;color:var(--primary);cursor:pointer;font-size:12px;flex:none}
+.qrbox{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:12px}
+#qrCanvas{width:232px;height:232px;background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line)}
+.foot{color:var(--text-3);font-size:12px;text-align:center;padding:34px 0 28px}
+@media(max-width:720px){
+  .hero{padding:24px 0 6px}.hero h1{font-size:22px}
+  .grid2{grid-template-columns:1fr}
+  .brand small{display:none}
+}
+/* ------- 动效（2026-11-29 加）------- */
+@keyframes mRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:scale(.962)}to{opacity:1;transform:none}}
+@keyframes mDrop{from{opacity:0;transform:translate3d(0,-10px,0)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: no-preference){
+  body{animation:mFade .38s ease backwards}
+  .top{animation:mDrop .5s cubic-bezier(.22,.61,.36,1) backwards}
+  h1{animation:mRise .6s cubic-bezier(.22,.61,.36,1) backwards}
+  .hero p,.hero .sub,.lead,.intro{animation:mRise .55s .07s cubic-bezier(.22,.61,.36,1) backwards}
+  h2.sec{animation:mRise .5s .1s cubic-bezier(.22,.61,.36,1) backwards}
+  .chip{animation:mPop .34s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 28ms)}
+  .card,.upd-card,.node{animation:mRise .55s cubic-bezier(.22,.61,.36,1) backwards;animation-delay:calc(var(--i,0) * 42ms)}
+  .card:hover{transform:translateY(-4px)}
+  .ico{transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+  .card:hover .ico{transform:scale(1.07) rotate(-2deg)}
+  .btn,.icon-btn,.chip{transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .18s,color .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.982)}
+  .mask{animation:mFade .18s ease backwards}
+  .mask .dlg,.mask .notice{animation:mPop .3s cubic-bezier(.22,.61,.36,1) backwards}
+  .panel.on{animation:mFade .26s ease backwards}
+  .foot{animation:mFade .55s .16s ease backwards}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- MC 崩溃分析 ---- */
+.mcdrop{border:1px dashed var(--line-strong);border-radius:12px;background:var(--surface-2);padding:8px 10px}
+.mcdrop textarea{width:100%;min-height:150px;border:0;background:transparent;resize:vertical;outline:none;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.4px;line-height:1.6;color:var(--text)}
+.mcdrop textarea::placeholder{color:var(--text-3)}
+.mcfilerow{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;color:var(--text-3)}
+.mcfile{position:relative;display:inline-flex;overflow:hidden}
+.mcfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mcfile span{display:inline-block;padding:6px 12px;border-radius:9px;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
+.mcfile span:hover{background:var(--surface-2)}
+.mcout{margin-top:14px}
+.mcsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:12px}
+.mcsum div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.mcsum b{display:block;font-size:11px;font-weight:600;color:var(--text-3);margin-bottom:2px}
+.mcsum span{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mcverdict{border-radius:12px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--line);background:var(--surface-2)}
+.mcverdict.high{border-color:color-mix(in srgb,var(--danger) 45%,var(--line));background:color-mix(in srgb,var(--danger) 9%,var(--surface))}
+.mcverdict.mid{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.mcverdict.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.mcverdict em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--text-3)}
+.mcverdict h3{margin:2px 0 4px;font-size:16px}
+.mcverdict p{margin:0;font-size:12.5px;color:var(--text-2)}
+.mcreason{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;
+  padding:10px 12px;margin:8px 0;background:var(--surface-2)}
+.mcreason.high{border-left-color:var(--danger)}
+.mcreason.low{border-left-color:var(--ok)}
+.mcreason h4{margin:0 0 4px;font-size:13.5px}
+.mcreason p{margin:0 0 6px;font-size:12.4px;color:var(--text-2)}
+.mcreason .fix{color:var(--text);background:color-mix(in srgb,var(--primary) 7%,transparent);
+  border-radius:8px;padding:6px 8px;font-size:12.3px}
+.mcreason .ev{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.2px;color:var(--text-3);
+  margin-top:6px;word-break:break-all}
+.mcsus{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.mcsus div{border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:var(--surface-2);font-size:12px}
+.mcsus b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.2px}
+.mcsus i{font-style:normal;color:var(--text-3);margin-left:8px;font-size:11px;display:inline-block}
+.mcex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.4px;line-height:1.55;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;
+  max-height:170px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-bottom:12px}
+.mcmods{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;margin-top:6px}
+.mcmod{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.4px;padding:3px 8px;border-radius:7px;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--text-2)}
+.mcmod.sus{border-color:color-mix(in srgb,var(--danger) 40%,var(--line));
+  background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--text)}
+.mch{font-size:12px;font-weight:700;margin:12px 0 6px;color:var(--text-2)}
+.mcbadge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--text-3);margin-left:6px}
+
+.mcverdict.high{background:#fff1f0;border-color:#f3c2c0}
+.mcverdict.mid{background:#fff7e8;border-color:#f0d5a8}
+.mcverdict.ok{background:#eefaf2;border-color:#bfe6cd}
+.mcreason .fix{background:rgba(79,99,232,.07)}
+.mcmod.sus{background:#fff1f0;border-color:#f0c9c6}
+#p-mc .card{animation-delay:0s}
+
+.chip{text-decoration:none;display:inline-flex;align-items:center}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;margin:16px 0 8px}
+.toolcard{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);transition:.18s;text-decoration:none}
+.toolcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+.toolico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;flex:none;box-shadow:0 6px 16px rgba(79,99,232,.22)}
+.toolcard b{display:block;font-size:14px;margin-bottom:2px}
+.toolcard small{display:block;font-size:11.5px;color:var(--text-3);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <div class="logo">MC</div>
+      <div><b>MC 崩溃</b><small>报告解析</small></div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn" href="../tools.html">全部工具</a>
+    <a class="btn" href="../index.html">导航站</a>
+    <button class="icon-btn" id="theme" title="切换主题">🌙</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="hero"><h1>Minecraft 崩溃报告分析</h1><p>粘 crash-report.txt 或 latest.log，自动认版本、加载器、Java、模组，给原因和修法。</p></div>
+  <div class="chips"><a class="chip" href="json.html">JSON</a><a class="chip" href="timestamp.html">时间戳</a><a class="chip" href="base64.html">Base64</a><a class="chip" href="url.html">URL</a><a class="chip" href="case.html">命名</a><a class="chip" href="qrcode.html">二维码</a><a class="chip on" href="mc.html">MC 崩溃</a></div>
+  <div class="panel on" id="p-mc">
+    <div class="card">
+      <h2>Minecraft 崩溃报告分析</h2>
+      <p class="sub">粘 crash-report.txt 或 latest.log，也可以把文件拖进来。自动认版本、加载器、Java、模组列表，按常见报错给原因和修法；全程本地解析，不上传。</p>
+      <div class="mcdrop" id="mcDrop">
+        <textarea id="mcIn" placeholder="把 crash-report.txt 全文粘到这里&#10;（日志开头一般有 ---- Minecraft Crash Report ----）"></textarea>
+        <div class="mcfilerow">
+          <div class="mcfile"><input type="file" id="mcFile" accept=".txt,.log"><span>选文件</span></div>
+          <span id="mcFileName">或拖文件到这里 · 只读 .txt / .log，不上传</span>
+        </div>
+      </div>
+      <div class="bar">
+        <button class="btn main" id="mcGo">开始分析</button>
+        <button class="btn" id="mcSample">填个示例</button>
+        <button class="btn" id="mcCopy">复制结论</button>
+        <button class="btn" id="mcDl">下载 .md</button>
+        <button class="btn" id="mcClear">清空</button>
+      </div>
+      <div class="err" id="mcErr"></div>
+      <div class="mcout" id="mcOut"></div>
+    </div>
+  </div>
+  <div class="foot">全在浏览器里算 · 不联网、不上传、不留记录 · 回 <a href="../tools.html">在线工具</a> · 看 <a href="../index.html">导航站</a></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  "use strict";
+  function $(s){return document.querySelector(s)}
+
+  /* 主题 */
+  var themeBtn=$("#theme");
+  function setTheme(t){
+    document.documentElement.dataset.theme=t;
+    themeBtn.textContent=t==='dark'?'☀️':'🌙';
+    try{localStorage.setItem('portal.theme',t)}catch(e){}
+  }
+  themeBtn.onclick=function(){ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); };
+  try{ var t0=localStorage.getItem('portal.theme'); if(t0) setTheme(t0); }catch(e){}
+
+  /* 复制 */
+  function copyText(s){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(s).catch(function(){return legacy()});
+    }
+    return legacy();
+    function legacy(){
+      return new Promise(function(res,rej){
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=s; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          var ok=document.execCommand('copy'); document.body.removeChild(ta);
+          ok?res():rej(new Error('copy failed'));
+        }catch(e){rej(e)}
+      });
+    }
+  }
+  function flash(btn,txt){
+    var old=btn.textContent; btn.textContent=txt||'已复制';
+    setTimeout(function(){btn.textContent=old},1300);
+  }
+
+  
+
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function reEsc(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  function copyText(s){
+    if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(s);
+    return new Promise(function(res,rej){
+      try{var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);ok?res():rej(new Error('copy'));}
+      catch(e){rej(e)}
+    });
+  }
+  function flash(btn,txt){var o=btn.textContent;btn.textContent=txt||'已复制';setTimeout(function(){btn.textContent=o},1300)}
+
+  function javaMajor(s){
+    if(!s) return 0;
+    var m=String(s).match(/^1\.(\d+)/); if(m) return +m[1];
+    m=String(s).match(/(\d+)/); return m?+m[1]:0;
+  }
+  function needJava(v){
+    if(!v) return 0;
+    var p=v.split('.').map(function(x){return parseInt(x,10)||0});
+    if(p[0]!==1) return 21;
+    if(p[1]>=21) return 21;
+    if(p[1]===20&&p[2]>=5) return 21;
+    if(p[1]>=18) return 17;
+    if(p[1]===17) return 16;
+    return 8;
+  }
+  function shortVer(s){
+    if(!s) return '';
+    var m=String(s).match(/[0-9]+(?:\.[0-9A-Za-z]+)+/);
+    return m?m[0]:String(s).trim().slice(0,24);
+  }
+  function pick(txt,re,idx){
+    var m=txt.match(re); return m?(m[idx||1]||'').trim():'';
+  }
+
+  function parseMods(txt){
+    var out=[], seen={}, i;
+    var fm=txt.match(/Fabric Mods:\s*\n([\s\S]*?)(?:\n\s*\n|\n\s*--|\n\n|$)/i);
+    if(fm){
+      fm[1].split('\n').forEach(function(line){
+        var m=line.match(/^\s{2,}([a-z0-9_.\-]+):\s*(\S.*)$/i);
+        if(m&&!seen[m[1].toLowerCase()]){seen[m[1].toLowerCase()]=1;out.push({id:m[1],ver:m[2].trim()})}
+      });
+    }
+    if(!out.length){
+      var mm=txt.match(/Mod List:\s*\n([\s\S]*?)(?:\n\s*\n|\n\n|$)/i);
+      if(mm){
+        mm[1].split('\n').forEach(function(line){
+          var m=line.match(/^\s*([a-z0-9_.\-]+)\|([^|\n]+)\|/i);
+          if(m&&!seen[m[1].toLowerCase()]){seen[m[1].toLowerCase()]=1;out.push({id:m[1],ver:m[2].trim()})}
+        });
+      }
+    }
+    return out;
+  }
+
+  function parseReport(txt){
+    var info={crash:/----\s*Minecraft Crash Report\s*----/i.test(txt),version:'',loader:'',loaderVer:'',java:'',javaMajor:0,os:'',memory:'',desc:'',mods:[],exceptions:[],causes:[],primary:'',modsHint:''};
+    info.version=shortVer(pick(txt,/Minecraft Version(?:\s*ID)?:\s*([^\r\n]+)/i));
+    if(!info.version) info.version=shortVer(pick(txt,/Loading Minecraft ([^\s]+) with/i));
+    if(!info.version) info.version=shortVer(pick(txt,/(?:Minecraft|MC)\s+([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i));
+
+    if(/NeoForge/i.test(txt)){
+      info.loader='NeoForge'; info.loaderVer=shortVer(pick(txt,/(?:NeoForge(?: version)?[:\s]+)([^\r\n,]+)/i));
+    }else if(/Fabric Mods:|Fabric Loader|with Fabric/i.test(txt)){
+      info.loader='Fabric'; info.loaderVer=shortVer(pick(txt,/(?:Fabric Loader[:\s]+)([^\r\n,]+)/i));
+      if(!info.loaderVer) info.loaderVer=shortVer(pick(txt,/with Fabric Loader\s+([^\s,]+)/i));
+    }else if(/Quilt Loader/i.test(txt)){
+      info.loader='Quilt'; info.loaderVer=shortVer(pick(txt,/(?:Quilt Loader[:\s]+)([^\r\n,]+)/i));
+    }else if(/Forge/i.test(txt)){
+      info.loader='Forge'; info.loaderVer=shortVer(pick(txt,/(?:Forge version[:\s]+)([^\r\n,]+)/i));
+    }else if(/Minecraft Crash Report/i.test(txt)){ info.loader='原版'; }
+
+    info.java=pick(txt,/Java Version:\s*([^\r\n,]+)/i)||pick(txt,/Java version[:\s]+([^\r\n,]+)/i);
+    info.javaMajor=javaMajor(info.java);
+    info.os=pick(txt,/Operating System:\s*([^\r\n]+)/i);
+    info.memory=pick(txt,/Memory:\s*([^\r\n]+)/i);
+    info.desc=pick(txt,/Description:\s*([^\r\n]+)/i);
+    info.mods=parseMods(txt);
+    if(!info.mods.length) info.modsHint=pick(txt,/Loading\s+(\d+)\s+mods/i);
+
+    var seen={};
+    txt.split('\n').forEach(function(raw){
+      var t=raw.trim();
+      if(!t) return;
+      var m=t.match(/^(?:Caused by:\s*)?((?:[A-Za-z_$][\w$]*\.)+[A-Za-z_$][\w$]*(?:Exception|Error))(?::\s*(.*))?$/);
+      if(m){
+        var key=m[1]+'|'+(m[2]||'');
+        if(!seen[key]){seen[key]=1;info.exceptions.push({cls:m[1],msg:m[2]||'',cause:/^Caused by:/.test(t)});}
+      }
+    });
+    info.exceptions=info.exceptions.slice(0,12);
+    info.causes=info.exceptions.filter(function(e){return e.cause});
+    info.primary=info.exceptions[0]||null;
+    return info;
+  }
+
+  function suspects(txt,info){
+    var cut=txt.search(/(?:--\s*System Details\s*--|System Details:|Fabric Mods:|Mod List:)/i);
+    var body=cut>=0?txt.slice(0,cut):txt;
+    var lower=body.toLowerCase(), out=[];
+    info.mods.forEach(function(m){
+      var id=m.id.toLowerCase();
+      if(!id||id.length<2) return;
+      var re=new RegExp('(?:^|[^a-z0-9_\\-])'+reEsc(id)+'(?:$|[^a-z0-9_\\-])','gi');
+      var n=(body.match(re)||[]).length;
+      if(n>0) out.push({id:m.id,ver:m.ver,n:n});
+    });
+    var mentions=[], re2=/from mod(?:s)?\s*\[?([a-z0-9_.\-]+)\]?/gi, mm;
+    while((mm=re2.exec(txt))){ mentions.push(mm[1]); }
+    mentions.forEach(function(id){
+      var hit=out.filter(function(x){return x.id.toLowerCase()===id.toLowerCase()})[0];
+      if(hit){hit.n+=3;} else out.push({id:id,ver:'',n:3});
+    });
+    return out.sort(function(a,b){return b.n-a.n}).slice(0,6);
+  }
+
+  function analyze(txt,info){
+    var lo=txt.toLowerCase(), R=[], need=needJava(info.version);
+    function add(sev,title,detail,fix,re){
+      var m=re?txt.match(re):null, ev='';
+      if(m){
+        var at=m.index, st=txt.lastIndexOf('\n',at)+1, en=txt.indexOf('\n',at);
+        ev=txt.slice(st,en<0?at+200:en).trim().replace(/\s+/g,' ').slice(0,190);
+      }
+      R.push({sev:sev,title:title,detail:detail,fix:fix,ev:ev});
+    }
+
+    if(/outofmemoryerror|java heap space|gc overhead limit exceeded/i.test(txt)){
+      add('high','内存不足（OutOfMemoryError）','JVM 堆内存被撑满，模组越多、视距和材质越高越容易触发；32 位 Java 还会被 1G 左右的上限卡死。','把启动器内存调到 4–6 G（1.20+ 模组多可以 6–8 G）；确认装的是 64 位 Java；-Xmx 别超过物理内存一半，也别把系统内存吃满。',/outofmemoryerror|java heap space|gc overhead limit exceeded/i);
+    }
+
+    var javaBad=/unsupportedclassversionerror|compiled by a more recent version|class file version/i.test(txt);
+    if(javaBad||(info.javaMajor&&need&&info.javaMajor<need)){
+      add('high','Java 版本不对'+(info.javaMajor?'（当前 '+info.javaMajor+'，需要 '+need+'+）':''),
+        '游戏用错 Java 了：低版本 Java 读不了高版本编译的类，会直接 UnsupportedClassVersionError，或者模组在加载阶段就挂。',
+        '换对应版本的 Java：1.20.5+ / 1.21 用 Java 21，1.18–1.20.4 用 17，1.17 用 16，1.16.5 及以下用 8；启动器里手动指到 javaw.exe。',
+        /unsupportedclassversionerror|compiled by a more recent version|class file version/i);
+    }
+
+    if(/mixin apply failed|invalidmixinexception|mixintransformererror|mixinapplyerror|critical injection failure|failed to apply mixin|mixin transformation of/i.test(txt)){
+      add('high','Mixin 注入失败，典型模组冲突','某个模组想改写游戏类，但目标已经被别的模组改过，或者它根本不是给这个 MC 版本写的；优化、光影、UI 类模组最容易撞。',
+        '先二分：一次禁一半模组，崩就换另一半，几轮就能锁到冲突对；常见组合 Sodium/OptiFine、Iris/光影、Carpet/优化模组、旧版 UI 模组；确认所有模组都是 1.21.1 版本。',
+        /mixin apply failed|invalidmixinexception|mixintransformererror|mixinapplyerror|critical injection failure|mixin transformation of/i);
+    }
+
+    if(/modresolutionexception|missing mods|which is missing|requires .* version|incompatible mod set|mod .* requires/i.test(txt)){
+      add('high','缺前置或版本对不上','加载器在解析模组依赖时失败：要么前置没装，要么前置/本体版本不匹配（比如 Fabric API 还是旧版）。',
+        '照报错里 “requires …” 或 “Missing mods:” 的清单补装；Fabric 常见前置：Fabric API、Cloth Config、Architectury、GeckoLib、MidnightLib；版本号必须落在模组说明支持的范围。',
+        /modresolutionexception|missing mods|which is missing|incompatible mod set/i);
+    }
+
+    if(/duplicate mod|duplicatemodsfoundexception|already registered|two mods with the same id|same mod id/i.test(txt)){
+      add('high','同一个模组装了两份','mods 文件夹里出现了同 ID 的两个文件，或一个在子文件夹里一个在根目录；加载器会直接拒绝启动。',
+        '打开 mods 文件夹按文件名排序，同一模组只留一个 jar；注意别把 “mods/xxx-1.20” 这种子文件夹和根目录的重复版本同时放。',/duplicate mod|duplicatemodsfoundexception|already registered|two mods with the same id/i);
+    }
+
+    if(/invalid dist dedicatedserver|attempted to load class .* for invalid dist|dedicated server/i.test(txt)&&/client/i.test(txt)){
+      add('high','把客户端模组装进了服务端','这个模组只在客户端有效（渲染/按键/GUI），服务端加载时找不到客户端类。',
+        '服务端只留通用模组；纯客户端模组（小地图、按键提示、光影、HUD）不要放进服务端 mods。',/invalid dist dedicatedserver|attempted to load class .* for invalid dist/i);
+    }
+
+    if(/noclassdef(?:found)?error|classnotfoundexception/i.test(txt)){
+      add('high','缺类（NoClassDefFound / ClassNotFound）','运行时找不到某个类，通常是前置没装、前置版本不对，或者模组 jar 损坏。',
+        '按异常里的类名（package）找对应模组，补它的前置；再不行重下这个模组的 jar，确认没被下载器截断。',/noclassdef(?:found)?error|classnotfoundexception/i);
+    }
+
+    if(/nosuchmethoderror|nosuchfielderror|abstractmethoderror/i.test(txt)){
+      add('high','模组与游戏/模组版本不匹配','模组调用了这个版本里不存在的方法或字段，多半是给旧版本编译的，或两个模组 API 版本对不上。',
+        '换成对应 MC 版本的模组文件；同类功能别装两份（比如两个优化模组、两个 API 实现）；看异常里的类名定位是哪一个。',/nosuchmethoderror|nosuchfielderror|abstractmethoderror/i);
+    }
+
+    if(/opengl|glfw|pixel format|failed to create window|wgl|shader|framebuffer|egl/i.test(txt)){
+      add('mid','显卡 / 驱动 / 光影问题','创建窗口或渲染上下文失败，常见于驱动太旧、核显跑大型光影、远程桌面/虚拟机没有 3D 加速。',
+        '更新显卡驱动；先关光影和着色器再启动；笔记本确认用独显跑；Win8.1 上别用太老的核显驱动；远程桌面下改本地启动。',/opengl|glfw|pixel format|failed to create window|wgl|shader|framebuffer/i);
+    }
+
+    if(/exception ticking|ticking entity|ticking block entity|ticking screen/i.test(txt)){
+      add('mid','某个实体/方块在 tick 时崩了','世界运行到某个实体、方块实体或界面刷新时抛异常，通常是添加它的模组有 bug，或数据不兼容。',
+        '看报错里的实体/方块 ID 对应哪个模组，先禁用该模组；如果只在某个位置崩，先备份存档再移除；能进游戏就先传送走再删。',/exception ticking|ticking entity|ticking block entity|ticking screen/i);
+    }
+
+    if(/stackoverflo/i.test(txt)){
+      add('mid','递归过深（StackOverflowError）','模组之间互相调用形成死循环，或某个事件处理器无条件递归。',
+        '禁用最近新增的模组做对比；如果是整合包，找作者回报；单个模组可试着调小相关功能开关。',/stackoverflo/i);
+    }
+
+    if(/accessdeniedexception|permission denied|fileNotFoundException|java\.io\.IOException/i.test(txt)){
+      add('low','文件/权限问题','游戏目录只读、杀毒拦截、路径带中文/空格，或某个配置文件写不进去。',
+        '把游戏目录换到纯英文路径；检查 mods/config 是否只读；杀毒加白名单；启动器别装在 Program Files 下。',/accessdeniedexception|permission denied|fileNotFoundException|java\.io\.IOException/i);
+    }
+
+    if(/zip end header not found|invalid mod file|mod file .* is incomplete|failed to read.*jar|corrupt/i.test(txt)){
+      add('high','模组 jar 损坏 / 没下完','jar 文件不完整或压缩头缺失，加载器读不进去。',
+        '删掉报错里那个 jar 重新下载；确认下载工具没截断；别用在线解压后只复制一部分文件。',/zip end header not found|invalid mod file|mod file .* is incomplete|corrupt/i);
+    }
+
+    if(/incompatible mod|conflicting mods|mod incompatibility/i.test(txt)&&!R.length){
+      add('mid','模组之间不兼容','加载器明确报了不兼容，通常是两个模组抢同一功能或 API 版本冲突。',
+        '按报错里的模组名保留一个；查模组页面有没有 “不兼容” 说明；整合包作者通常会给出替换组合。',/incompatible mod|conflicting mods|mod incompatibility/i);
+    }
+
+    var memMB=0;
+    var mMatch=(info.memory||'').match(/([\d.]+)\s*(MB|GB)/i);
+    if(mMatch){ memMB=parseFloat(mMatch[1])*(/GB/i.test(mMatch[2])?1024:1); }
+    if(memMB&&memMB<2048&&info.mods.length>40){
+      add('mid','分配内存偏小','报告里只有 '+Math.round(memMB)+' MB，模组数已经 '+info.mods.length+' 个，加载和跑图都容易顶到上限。','启动器内存调到 4 G 起步；模组多、视距大再往上加。',/Memory:/i);
+    }
+
+    if(!R.length){
+      if(info.exceptions.length){
+        add('mid','命中不了常见特征','这份报告里有异常，但不符合内置的常见模式，需要结合完整堆栈看。','把异常链和 latest.log 一起发给出问题的模组作者；先禁用最近装的模组做二分。',null);
+      }else if(info.crash){
+        add('ok','没看到明显异常','报告里没有解析到异常行，可能只是启动失败提示或日志被截断。','把完整的 crash-report.txt 和 latest.log 一起放进来看。',null);
+      }else{
+        add('mid','这更像 latest.log','没有 ---- Minecraft Crash Report ---- 头，信息不全，只能按日志里的异常猜。','补上 crash-report.txt 再分析一次会更准。',null);
+      }
+    }
+    return R;
+  }
+
+  function summarize(info){
+    var loader=info.loader||'未识别';
+    if(info.loaderVer) loader+=' '+info.loaderVer;
+    return [
+      ['报告',info.crash?'crash-report':'latest.log'],
+      ['MC 版本',info.version||'未识别'],
+      ['加载器',loader],
+      ['Java',info.java?info.java+(info.javaMajor?'（'+info.javaMajor+'）':''):'未识别'],
+      ['模组',info.mods.length?info.mods.length+' 个':(info.modsHint?info.modsHint+' 个（日志）':'未识别')]
+    ];
+  }
+
+  function render(info,reasons,sus){
+    var top=reasons[0], lvl=top.sev==='high'?'high':top.sev==='low'?'ok':'mid';
+    var h=[];
+    h.push('<div class="mcverdict '+lvl+'"><em>最可能的原因</em><h3>'+esc(top.title)+'</h3><p>'+esc(top.detail)+'</p></div>');
+    h.push('<div class="mcsum">'+summarize(info).map(function(p){return '<div><b>'+esc(p[0])+'</b><span title="'+esc(p[1])+'">'+esc(p[1])+'</span></div>'}).join('')+'</div>');
+    if(info.desc) h.push('<div class="sub" style="margin:-4px 0 10px">Description：'+esc(info.desc)+'</div>');
+
+    h.push('<div class="mch">原因与修法 <span class="mcbadge">命中 '+reasons.length+' 条</span></div>');
+    h.push(reasons.map(function(r){
+      return '<div class="mcreason '+r.sev+'"><h4>'+esc(r.title)+'</h4><p>'+esc(r.detail)+'</p><p class="fix"><b>怎么修：</b>'+esc(r.fix)+'</p>'+(r.ev?'<div class="ev">证据：'+esc(r.ev)+'</div>':'')+'</div>';
+    }).join(''));
+
+    if(sus.length){
+      h.push('<div class="mch">嫌疑模组</div><div class="mcsus">'+sus.map(function(s){
+        return '<div><b>'+esc(s.id)+'</b>'+(s.ver?' <span style="color:var(--text-3)">'+esc(s.ver)+'</span>':'')+'<i>命中 '+s.n+' 次</i></div>';
+      }).join('')+'</div>');
+    }
+
+    if(info.exceptions.length){
+      h.push('<div class="mch">异常链</div><div class="mcex">'+info.exceptions.map(function(e){
+        return (e.cause?'Caused by: ':'')+e.cls+(e.msg?': '+e.msg:'');
+      }).join('\n')+'</div>');
+    }
+
+    if(info.mods.length){
+      var susIds=sus.map(function(s){return s.id.toLowerCase()});
+      h.push('<div class="mch">已装模组 <span class="mcbadge">'+info.mods.length+' 个</span></div><div class="mcmods">'+
+        info.mods.map(function(m){return '<span class="mcmod '+(susIds.indexOf(m.id.toLowerCase())>=0?'sus':'')+'" title="'+esc(m.id+' '+m.ver)+'">'+esc(m.id)+'</span>'}).join('')+
+        '</div>');
+    }
+    h.push('<div class="sub" style="margin-top:12px">分析只在本地跑；要更准，把 crash-report.txt 和 latest.log 一起给作者。</div>');
+    return h.join('');
+  }
+
+  function toMarkdown(info,reasons,sus,raw){
+    var md=['# Minecraft 崩溃报告分析',''];
+    summarize(info).forEach(function(p){md.push('- '+p[0]+'：'+p[1])});
+    md.push('','## 最可能的原因','',reasons[0].title,'',reasons[0].detail,'','## 原因与修法','');
+    reasons.forEach(function(r,i){md.push((i+1)+'. **'+r.title+'**','   - '+r.detail,'   - 怎么修：'+r.fix); if(r.ev) md.push('   - 证据：'+r.ev); md.push('')});
+    if(sus.length){md.push('## 嫌疑模组','');sus.forEach(function(s){md.push('- '+s.id+(s.ver?' '+s.ver:'')+'（命中 '+s.n+' 次）')});md.push('')}
+    if(info.exceptions.length){md.push('## 异常链','','```text');info.exceptions.forEach(function(e){md.push((e.cause?'Caused by: ':'')+e.cls+(e.msg?': '+e.msg:''))});md.push('```','')}
+    md.push('## 报告摘要','','```text',raw.split('\n').slice(0,40).join('\n'),'```');
+    return md.join('\n');
+  }
+
+  function run(){
+    var txt=($('#mcIn').value||'').replace(/\r/g,'');
+    var err=$('#mcErr'), out=$('#mcOut');
+    if(!txt.trim()){ err.textContent='先粘一份崩溃报告，或选一个文件。'; out.innerHTML=''; return; }
+    try{
+      var info=parseReport(txt);
+      var reasons=analyze(txt,info);
+      var sus=suspects(txt,info);
+      out.innerHTML=render(info,reasons,sus);
+      window.__mcMd=toMarkdown(info,reasons,sus,txt);
+      err.textContent='';
+    }catch(e){
+      err.textContent='解析失败：'+e.message;
+      window.__mcMd='';
+    }
+  }
+
+  var sample=[
+    '---- Minecraft Crash Report ----',
+    '// I bet Cylons would not have this problem.',
+    'Time: 2026-11-29 07:12:34',
+    'Description: Initializing game',
+    '',
+    'java.lang.RuntimeException: Mixin transformation of net.minecraft.client.MinecraftClient failed',
+    '\tat net.minecraft.client.MinecraftClient.<init>(MinecraftClient.java:1)',
+    '\t... 18 more',
+    'Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [examplemod.mixins.json:ClientMixin] from mod [examplemod] failed',
+    '\tat org.spongepowered.asm.mixin.transformer.MixinApplicatorStandard.apply(MixinApplicatorStandard.java:1)',
+    '\t... 24 more',
+    '',
+    '-- System Details --',
+    'Minecraft Version: 1.21.1',
+    'Minecraft Version ID: 1.21.1',
+    'Operating System: Windows 8.1 (amd64) version 6.3',
+    'Java Version: 21.0.5, Microsoft',
+    'Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Microsoft',
+    'Memory: 2048 MB / 4096 MB up to 8192 MB',
+    '',
+    'Fabric Mods:',
+    '    fabric-api: 0.115.0+1.21.1',
+    '    examplemod: 2.0.0',
+    '    sodium: 0.6.0+mc1.21.1',
+    '    iris: 1.8.0+mc1.21.1',
+    '',
+    'A detailed walkthrough of the error is available at: https://help.minecraft.net'
+  ].join('\n');
+
+  $('#mcGo').onclick=run;
+  $('#mcSample').onclick=function(){ $('#mcIn').value=sample; $('#mcFileName').textContent='示例报告已填入'; run(); };
+  $('#mcClear').onclick=function(){ $('#mcIn').value=''; $('#mcOut').innerHTML=''; $('#mcErr').textContent=''; $('#mcFileName').textContent='或拖文件到这里 · 只读 .txt / .log，不上传'; window.__mcMd=''; };
+  $('#mcCopy').onclick=function(){
+    if(!window.__mcMd){ flash($('#mcCopy'),'先分析'); return; }
+    copyText(window.__mcMd).then(function(){flash($('#mcCopy'))},function(){flash($('#mcCopy'),'复制失败')});
+  };
+  $('#mcDl').onclick=function(){
+    if(!window.__mcMd){ flash($('#mcDl'),'先分析'); return; }
+    var blob=new Blob([window.__mcMd],{type:'text/markdown;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='mc-crash-analysis-'+new Date().toISOString().slice(0,10)+'.md';
+    document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+  };
+  function readFile(f){
+    if(!f) return;
+    if(/\.gz$/i.test(f.name)){ $('#mcErr').textContent='.gz 先解压成 .log 再拖进来'; return; }
+    var fr=new FileReader();
+    fr.onload=function(){ $('#mcIn').value=fr.result; $('#mcFileName').textContent=f.name+' · 已读取，正在分析'; run(); };
+    fr.onerror=function(){ $('#mcErr').textContent='这个文件读不了，换 txt/log 试试'; };
+    fr.readAsText(f,'utf-8');
+  }
+  $('#mcFile').onchange=function(e){ readFile(e.target.files[0]); };
+  var drop=$('#mcDrop');
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor='var(--primary)'}); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor=''}) });
+  drop.addEventListener('drop',function(e){ var f=e.dataTransfer.files&&e.dataTransfer.files[0]; readFile(f); });
+})();
+
+
+})();
+</script>
+<script id="motion-stagger">(function(){var S='.card,.chip,.toolcard';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
+t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
+</body>
+</html>

@@ -83,10 +83,7 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 .card p{margin:0;font-size:12.5px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .host{margin-top:8px;font-size:11.5px;color:var(--text-3);display:flex;align-items:center;gap:6px}
 .dot{width:4px;height:4px;border-radius:50%;background:var(--text-3);opacity:.6}
-.act{position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:.15s}
 .card:hover .act{opacity:1}
-.act button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
-  cursor:pointer;display:grid;place-items:center;font-size:12px;color:var(--text-2)}
 .act button:hover{background:var(--surface-2);color:var(--text)}
 .empty{padding:60px 0;text-align:center;color:var(--text-3);font-size:14px}
 
@@ -129,7 +126,6 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
       <span class="kbd">/</span>
     </div>
     <div class="spacer"></div>
-    <button class="btn" id="add">＋ 添加</button>
     <button class="icon-btn" id="theme" title="切换主题">🌙</button>
   </div>
 </div>
@@ -138,26 +134,8 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
   <div class="chips" id="chips"></div>
   <div id="list"></div>
   <div class="foot">
-    共 <b id="count">0</b> 个入口 · 数据存在本机浏览器，导出后可直接放到服务器 ·
+    共 <b id="count">0</b> 个入口 · 都是我自己做的站 ·
     看看 <a href="software.html">软件库</a>
-  </div>
-</div>
-
-<div class="mask" id="mask">
-  <div class="dlg">
-    <h3 id="dlgTitle">添加网站</h3>
-    <div class="sub">只存本地，不会上传</div>
-    <div class="field"><label>名称</label><input id="f-name" placeholder="例如 网址收藏夹"></div>
-    <div class="field"><label>地址</label><input id="f-url" placeholder="https://example.com"></div>
-    <div class="row">
-      <div class="field"><label>分类</label><input id="f-cat" placeholder="作品 / 账号 / 工具" value="作品"></div>
-      <div class="field"><label>图标文字</label><input id="f-letter" maxlength="2" placeholder="自动"></div>
-    </div>
-    <div class="field"><label>描述</label><input id="f-desc" placeholder="一句话说明这个网站做什么"></div>
-    <div class="dlg-foot">
-      <button class="btn ghost" id="cancel">取消</button>
-      <button class="btn" id="save">保存</button>
-    </div>
   </div>
 </div>
 
@@ -171,18 +149,22 @@ const SEED=[
 ];
 const $=id=>document.getElementById(id);
 const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q'), mask=$('mask');
-const dlgTitle=$('dlgTitle'), f_name=$('f-name'), f_url=$('f-url'), f_cat=$('f-cat'), f_letter=$('f-letter'), f_desc=$('f-desc');
-const btnCancel=$('cancel'), btnSave=$('save');
-let data=load(), filter='全部', editing=null;
+let data=load(), filter='全部';
 
+// 列表写死在代码里；以前用旧按钮加过的条目仍会保留显示
 function load(){
+  const base=SEED.slice();
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){const v=JSON.parse(raw);if(Array.isArray(v)&&v.length)return v}
+    if(raw){
+      const v=JSON.parse(raw);
+      if(Array.isArray(v)) v.forEach(x=>{
+        if(x&&x.name&&x.url&&!base.some(b=>b.name===x.name)) base.push(x);
+      });
+    }
   }catch(e){}
-  return SEED.slice();
+  return base;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
 
 function host(u){
   try{return new URL(u,location.href).host}catch(e){return u}
@@ -212,11 +194,6 @@ function render(){
     const i=+c.dataset.i;
     c.onclick=e=>{ if(e.target.closest('.act')) return; window.open(data[i].url,'_blank') };
   });
-  listEl.querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();openEdit(+b.dataset.edit)});
-  listEl.querySelectorAll('[data-del]').forEach(b=>b.onclick=e=>{
-    e.stopPropagation();
-    if(confirm('删除「'+data[+b.dataset.del].name+'」？')){data.splice(+b.dataset.del,1);save();render()}
-  });
 }
 
 function groupHtml(list){
@@ -237,44 +214,14 @@ function card(d){
       <p>${esc(d.desc||'')}</p>
       <div class="host"><span class="dot"></span>${esc(host(d.url))}${d.tag?'<span class="dot"></span>'+esc(d.tag):''}</div>
     </div>
-    <div class="act">
-      <button data-edit="${i}" title="编辑">✎</button>
-      <button data-del="${i}" title="删除">✕</button>
-    </div>
   </article>`
 }
 
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
-function openEdit(i){
-  editing=i;
-  const d=data[i];
-  dlgTitle.textContent='编辑网站';
-  f_name.value=d.name; f_url.value=d.url; f_cat.value=d.cat||'作品';
-  f_letter.value=d.letter||''; f_desc.value=d.desc||'';
-  mask.classList.add('on'); f_name.focus();
-}
-
-$('add').onclick=()=>{
-  editing=-1; dlgTitle.textContent='添加网站';
-  f_name.value='';f_url.value='';f_cat.value='作品';f_letter.value='';f_desc.value='';
-  mask.classList.add('on'); f_name.focus();
-};
-btnCancel.onclick=()=>mask.classList.remove('on');
-mask.onclick=e=>{if(e.target===mask)mask.classList.remove('on')};
-btnSave.onclick=()=>{
-  const item={name:f_name.value.trim(),url:f_url.value.trim(),cat:f_cat.value.trim()||'作品',
-    letter:f_letter.value.trim(),desc:f_desc.value.trim()};
-  if(!item.name||!item.url){alert('名称和地址要填');return}
-  if(!/^(https?:|\.\/|\/)/.test(item.url)) item.url='https://'+item.url;
-  if(editing>=0) data[editing]=Object.assign({},data[editing],item); else data.unshift(item);
-  save();mask.classList.remove('on');render();
-};
-
 qEl.oninput=render;
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&document.activeElement!==qEl){e.preventDefault();qEl.focus()}
-  if(e.key==='Escape')mask.classList.remove('on')
 });
 
 const themeBtn=$('theme');

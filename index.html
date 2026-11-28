@@ -106,15 +106,11 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 @keyframes pulse{50%{opacity:.45}}
 .hint{font-size:11.5px;color:var(--text-3);margin:2px 0 8px}
 .hint b{color:var(--text-2);font-weight:600}
-.pgo{display:none;font-size:12px;color:var(--primary);font-weight:600;margin:-4px 0 10px}
+.pgo{display:none;font-size:12px;color:var(--primary);font-weight:600;margin:8px 0 4px}
 .pgo.on{display:block}
-.pre{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 0 4px}
-.pre-t{font-size:11.5px;color:var(--text-3);letter-spacing:.4px}
-.pre-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;
-  color:var(--text-2);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
-.pre-btn:hover{border-color:var(--line-strong);color:var(--text);transform:translateY(-1px)}
-.pre-btn i{font-style:normal;font-size:10.5px;color:var(--primary);background:var(--primary-soft);border-radius:5px;padding:1px 5px}
-.pre-s{font-size:11.5px;color:var(--text-3);margin-left:2px}
+.intro{font-size:13px;line-height:1.85;color:var(--text-2);margin:14px 0 2px;padding-left:11px;
+  border-left:2px solid var(--primary)}
+.intro b{color:var(--text-2);font-weight:600}
 
 /* 弹层 */
 .mask{position:fixed;inset:0;background:rgba(12,16,26,.45);backdrop-filter:blur(3px);
@@ -162,14 +158,9 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 </div>
 
 <div class="wrap">
-  <div class="pre">
-    <span class="pre-t">直达</span>
-    <button class="pre-btn" data-go="g">谷歌<i>g</i></button>
-    <button class="pre-btn" data-go="gh">GitHub<i>gh</i></button>
-    <button class="pre-btn" data-go="b">B站<i>b</i></button>
-    <button class="pre-btn" data-go="yt">YouTube<i>yt</i></button>
-    <button class="pre-btn" data-go="npm">npm<i>npm</i></button>
-    <span class="pre-s">点一下就去；在搜索框打同样的前缀回车也行，后面加词就是站内搜</span>
+  <div class="intro">
+    这里收着我做过的网站，按作品、账号、本站分三组，点卡片直达。<br>
+    右上角的小绿灯是 GitHub 通不通；搜索框打 <b>g</b>、<b>gh</b> 这类前缀回车，也能直接去对应的站。
   </div>
   <div class="pgo" id="pgo"></div>
   <div class="chips" id="chips"></div>
@@ -329,14 +320,6 @@ var GO_HOME={
   yt:'https://www.youtube.com/',
   npm:'https://www.npmjs.com/'
 };
-document.querySelectorAll('.pre-btn').forEach(function(btn){
-  btn.onclick=function(){
-    var u=GO_HOME[btn.dataset.go];
-    var w=u&&window.open(u,'_blank','noopener');
-    if(u&&!w) location.href=u;
-  };
-});
-
 qEl.oninput=render;
 qEl.addEventListener('keydown', function(e){
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229) return;

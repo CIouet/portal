@@ -85,6 +85,15 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
 .dot{width:4px;height:4px;border-radius:50%;background:var(--text-3);opacity:.6}
 .card:hover .act{opacity:1}
 .act button:hover{background:var(--surface-2);color:var(--text)}
+.st{margin-top:7px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text-3)}
+.st i{width:6px;height:6px;border-radius:50%;background:var(--text-3);opacity:.55}
+.st.ok i{background:var(--ok);opacity:1}
+.st.ok em{color:var(--ok)}
+.st.fail i{background:var(--danger);opacity:1}
+.st.fail em{color:var(--danger)}
+.st.slow i{background:var(--warn);opacity:1}
+.st.slow em{color:var(--warn)}
+.st em{font-style:normal}
 .empty{padding:60px 0;text-align:center;color:var(--text-3);font-size:14px}
 
 /* 弹层 */
@@ -126,6 +135,7 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
       <span class="kbd">/</span>
     </div>
     <div class="spacer"></div>
+    <button class="icon-btn" id="check" title="重新检测各站是否可达">⟳</button>
     <button class="icon-btn" id="theme" title="切换主题">🌙</button>
   </div>
 </div>
@@ -135,7 +145,7 @@ h2.sec .line{flex:1;height:1px;background:var(--line)}
   <div id="list"></div>
   <div class="foot">
     共 <b id="count">0</b> 个入口 · 都是我自己做的站 ·
-    看看 <a href="software.html">软件库</a>
+    看看 <a href="software.html">软件库</a> · <a href="updates.html">更新记录</a> · <a href="about.html">关于</a>
   </div>
 </div>
 
@@ -145,7 +155,9 @@ const SEED=[
   {name:'网址收藏夹',url:'https://ciouet.github.io/website-favorites/',cat:'作品',desc:'单文件网址收藏夹，卡片/列表视图、云同步、隐私空间',tag:'本站'},
   {name:'软件库',url:'software.html',cat:'作品',desc:'我自己写的软件都在这里，带版本和下载',tag:'本站'},
   {name:'GitHub 主页',url:'https://github.com/CIouet',cat:'账号',desc:'代码仓库、Issue 与更新记录',tag:'GitHub'},
-  {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee'}
+  {name:'Gitee 备份',url:'https://gitee.com/CIouet/website-favorites',cat:'账号',desc:'国内镜像，GitHub 打不开时用',tag:'Gitee'},
+  {name:'更新记录',url:'updates.html',cat:'本站',desc:'每一版改了什么，按时间倒序',tag:'时间线'},
+  {name:'关于',url:'about.html',cat:'本站',desc:'这站是什么、为什么总要开加速',tag:'说明'}
 ];
 const $=id=>document.getElementById(id);
 const listEl=$('list'), chips=$('chips'), count=$('count'), qEl=$('q'), mask=$('mask');
@@ -190,6 +202,10 @@ function render(){
   });
   listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
   count.textContent=data.length;
+  listEl.querySelectorAll('[data-st]').forEach(function(e){
+    const v=ST[e.dataset.st];
+    if(v){ e.className='st '+v[0]; e.innerHTML='<i></i><em>'+v[1]+'</em>'; }
+  });
   listEl.querySelectorAll('.card').forEach(c=>{
     const i=+c.dataset.i;
     c.onclick=e=>{ if(e.target.closest('.act')) return; window.open(data[i].url,'_blank') };
@@ -213,11 +229,42 @@ function card(d){
       <h3>${esc(d.name)}</h3>
       <p>${esc(d.desc||'')}</p>
       <div class="host"><span class="dot"></span>${esc(host(d.url))}${d.tag?'<span class="dot"></span>'+esc(d.tag):''}</div>
+      <div class="st" data-st="${i}"><i></i><em>检测中…</em></div>
     </div>
   </article>`
 }
 
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const ST={};
+function mark(i,state,txt){
+  ST[i]=[state,txt];
+  const el=listEl.querySelector('[data-st="'+i+'"]');
+  if(!el) return;
+  el.className='st '+state;
+  el.innerHTML='<i></i><em>'+txt+'</em>';
+}
+
+function probe(url){
+  return new Promise(res=>{
+    const ac=new AbortController();
+    const timer=setTimeout(function(){try{ac.abort()}catch(e){};res('slow')},5000);
+    const done=function(v){clearTimeout(timer);res(v)};
+    fetch(url,{mode:'no-cors',cache:'no-store',signal:ac.signal})
+      .then(function(){done('ok')})
+      .catch(function(e){done(e&&e.name==='AbortError'?'slow':'fail')});
+  });
+}
+
+async function checkAll(){
+  listEl.querySelectorAll('[data-st]').forEach(function(e){e.className='st';e.innerHTML='<i></i><em>检测中…</em>'});
+  const jobs=data.map(async function(d,i){
+    if(!/^https?:/i.test(d.url)){ mark(i,'ok','本站'); return; }
+    const r=await probe(d.url);
+    mark(i, r==='ok'?'ok':r, r==='ok'?'可达':(r==='slow'?'超时':'打不开'));
+  });
+  await Promise.all(jobs);
+}
 
 qEl.oninput=render;
 document.addEventListener('keydown',e=>{
@@ -234,6 +281,8 @@ themeBtn.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'l
 try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
 
 render();
+checkAll();
+$('check').onclick=function(){checkAll()};
 </script>
 </body>
 </html>

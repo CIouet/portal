@@ -215,6 +215,7 @@ const APPS=[
     desc:'一键给 GitHub 加速：测速挑最快 IP 写进 hosts，随时一键还原；还能定时自检、慢了自动换。v10.5 在加速卡右边补了「覆盖 8 个域名」块，GH 徽标加域名分组，把右侧空白填上；四张状态小卡、启动记录预填、v10.2 的闪屏修复和动画都保留。另带网络选路面板：测 DNS、挑最快 IP。只有一个 exe，不用安装。',
     feats:['v10.5 加速卡右边补「覆盖 8 个域名」块：GH 徽标 + 域名分三行，把右侧空白填上','v10.4 四张横排状态小卡：加速状态、hosts 条目、定时自检、最近动作','启动时运行记录预填 hosts 路径、只写 # gh-accel、自检状态，不再是空白大框','v10.2 修 Win8.1 闪屏：去掉整窗透明度淡入，顶部面板双缓冲，窗口加 WS_EX_COMPOSITED','主界面动画保留：卡片上浮、按钮悬停轻抬、状态点呼吸','修 Windows 上点选路报 Split 找不到方法的问题（改用 char[] 重载）','网络选路：4 个公共 DNS 逐个测速，自动换成最快的解析','再对解析出的 IP 逐个连 443 测速，最快那条写进 hosts 标记段','还原键同时恢复 DNS 和 hosts，原 DNS 记在注册表','定时自检：每 60 分钟重测一遍，慢了自动换成更快的 IP','测速挑最快 IP，只改 GitHub 的 8 个域名','还原时只删自己的条目，你加的 hosts 行不动','可选最小化到托盘，双击图标恢复','界面自带运行记录，每个域名多少毫秒都看得到'],
     dl:'files/GitHubToolbox-v10.5.exe',
+    src:{f:'files/GitHubToolbox-v10.5-source.zip',t:'源代码 + exe 压缩包',short:'源码包',sz:'106 KB'},
     changelog:[
       ['v10.5','加速卡右边补「覆盖 8 个域名」块：GH 徽标 + 8 个域名分三行'],
       ['v10.4','状态摊成四张横排小卡；启动运行记录预填 hosts 路径、写入范围和自检状态'],
@@ -330,6 +331,7 @@ function render(){
       <div class="note">更新：${esc(a.date)}</div>
       <div class="bar">
         <button class="btn ghost" data-detail="${i}">详情</button>
+        ${a.src?`<a class="btn ghost" href="${esc(a.src.f)}" download title="下载${esc(a.src.t)}">${esc(a.src.short||'源码包')}</a>`:''}
         ${(a.dls&&a.dls.length)?a.dls.slice(0,2).map(d=>`<a class="btn" href="${esc(d.f)}" download title="下载${esc(d.t)}">↓ ${esc(d.short||d.t)}</a>`).join(''):`<a class="btn" href="${esc(a.dl)}" download>下载</a>`}
       </div>
     </article>`
@@ -352,6 +354,7 @@ function openDetail(i){
       <ul class="feats">${a.feats.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>
       <h4>更新记录</h4>
       <ul class="chlog">${a.changelog.map(c=>`<li><b>${esc(c[0])}</b><span>${esc(c[1])}</span></li>`).join('')}</ul>
+      ${a.src?`<h4>源代码</h4><div class="dlrow"><b>${esc(a.src.t)}</b><span class="sz">${esc(a.src.sz||'')}</span><a class="btn" href="${esc(a.src.f)}" download>下载</a></div><p class="note" style="margin:-4px 0 10px">含 GuiApp.cs、RouteForm.cs、payload.ps1、icon.ico 和编译说明，exe 也在里面。</p>`:''}
       ${(a.dls&&a.dls.length)?`<h4>下载哪个</h4>${a.dls.map(d=>`<div class="dlrow"><b>${esc(d.t)}</b><span class="sz">${esc(d.sz||'')}</span><a class="btn" href="${esc(d.f)}" download>下载</a></div>`).join('')}`:''}
       <p class="note" style="margin-top:14px">下载的是原始文件，Windows 可能提示"不常下载"，点"保留"即可。</p>
       <div class="bar" style="margin-top:14px">

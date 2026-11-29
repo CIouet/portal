@@ -82,7 +82,7 @@
 
   var css = "" +
     ".pn-mask{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:18px;" +
-    "background:rgba(10,14,24,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);" +
+    "background:rgba(10,14,24,.55);" +
     "opacity:0;transition:opacity .22s ease}" +
     ".pn-mask.on{opacity:1}" +
     ".pn-card{width:min(440px,100%);max-height:86vh;overflow:auto;background:var(--surface,#fff);color:var(--text,#141821);" +

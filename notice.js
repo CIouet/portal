@@ -13,14 +13,14 @@
       ok: "知道了"
     },
     "software.html": {
-      id: "p-soft-2026-11-29-5",
+      id: "p-soft-2026-11-29-6",
       tag: "软件库公告",
       date: "2026-11-29",
-      title: "GitHub 工具箱 v10.5：加速卡右边补上域名范围",
+      title: "GitHub 工具箱的源码包也放进软件库了",
       items: [
-        "加速卡右侧那块空白填上了：GH 徽标 + 「覆盖 8 个域名」，下面分三行列 github.com、api、raw、assets、avatars、objects、codeload、gist。",
-        "四张状态小卡、启动时预填的 hosts 路径和自检状态都保留。",
-        "下载文件是 GitHubToolbox-v10.5.exe，约 183 KB；v10.2 的闪屏修复、上浮和呼吸动画都没动。"
+        "卡片「下载」旁边多了「源码包」按钮，详情页里也有单独一行下载。",
+        "压缩包约 106 KB，含 GuiApp.cs、RouteForm.cs、payload.ps1、icon.ico、编译说明和已编译的 exe。",
+        "exe 还是 v10.5，没有改动；源码包地址是 files/GitHubToolbox-v10.5-source.zip。"
       ],
       ok: "知道了"
     },

@@ -13,14 +13,14 @@
       ok: "知道了"
     },
     "software.html": {
-      id: "p-soft-2026-11-29-6",
+      id: "p-soft-2026-12-04-1",
       tag: "软件库公告",
-      date: "2026-11-29",
-      title: "GitHub 工具箱的源码包也放进软件库了",
+      date: "2026-12-04",
+      title: "GitHub 加速插件进软件库了",
       items: [
-        "卡片「下载」旁边多了「源码包」按钮，详情页里也有单独一行下载。",
-        "压缩包约 106 KB，含 GuiApp.cs、RouteForm.cs、payload.ps1、icon.ico、编译说明和已编译的 exe。",
-        "exe 还是 v10.5，没有改动；源码包地址是 files/GitHubToolbox-v10.5-source.zip。"
+        "这是个浏览器扩展，不是 exe：下载解压后到 se://extensions/ 开发者模式，加载已解压的扩展程序即可。",
+        "它给 raw 文件、源码包、Release 附件走加速节点，静默重定向不弹选择页；节点池 80+，一键测速自动选最快。",
+        "自带兜底：节点连续 3 次连不上会临时切回直连 10 分钟，到点自己恢复；和 GitHub 加速器那类插件只留一个。"
       ],
       ok: "知道了"
     },

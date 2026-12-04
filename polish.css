@@ -340,3 +340,14 @@ html .pn-ok:hover{transform:translateY(-2px)}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- 13. 最近更新面板 / 首页横幅 ---------- */
+.upd{margin:20px 0 8px;padding:9px 12px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 7%,var(--surface)),var(--surface) 46%);
+  box-shadow:var(--shadow)}
+.upd-toggle{background:transparent;border:1px solid transparent;border-radius:12px;padding:8px 10px}
+.upd-toggle:hover{background:var(--surface);border-color:var(--line)}
+.upd-list{margin-top:12px;padding-top:12px!important;border-top:1px dashed var(--line)}
+.upd-item,.upd-card{border-radius:12px}
+h2.sec{margin:24px 0 12px}
+.hero .sub{margin-top:6px}

@@ -194,6 +194,12 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
   <div class="tl">
     <div class="day">2026-12-04</div>
     <div class="node"><div class="box">
+      <div class="hd"><span>22:40 · 全站 · 视觉</span></div>
+      <h3>全站视觉第二版：悬浮顶栏、渐变横幅、卡片上色</h3>
+      <ul><li>顶栏改成悬浮胶囊：圆角 18px、两侧留白，往下滚动时浮在内容上方</li><li>每页标题区做成渐变横幅：主色细条 + 右侧大圆环装饰，标题字号放大并带渐变</li><li>卡片按位置轮换强调色（蓝 / 紫 / 青 / 绿 / 橙 / 粉）：顶部细边、图标底色、悬停光晕一起变；游戏页仍保留橙红、工具页仍保留青蓝</li><li>深色模式、390px 手机宽度都过了一遍：无横向溢出，搜索框不再压住按钮</li></ul>
+    </div></div>
+
+    <div class="node"><div class="box">
       <div class="hd"><span>21:25 · 软件库 · 插件</span></div>
       <h3>插件 v1.3.2：面板和右键菜单修好了</h3>
       <ul><li>面板自愈：background 没响应时不白屏，直接读 storage 和规则表把节点、生效规则数显示出来，顶部红条带「重连后台」</li><li>右键菜单兜底：补了两项只按页面过滤的菜单，内核不认 targetUrlPatterns 也能用</li><li>storage.sync 缺失时自动退回 storage.local；菜单、规则初始化都包了 try/catch，单项出错只记 lastError</li><li>文件更新为 github-accel-extension.zip（v1.3.2），解压覆盖后到 se://extensions/ 重新加载</li></ul>

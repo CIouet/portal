@@ -234,7 +234,7 @@ const APPS=[
     ]
   },
   {
-    name:'GitHub 加速插件', ver:'v1.3.1', size:'25 KB', plat:'插件', os:'Chromium 116+（Chrome / Edge / 搜狗等）',
+    name:'GitHub 加速插件', ver:'v1.3.2', size:'27 KB', plat:'插件', os:'Chromium 116+（Chrome / Edge / 搜狗等）',
     date:'2026-12-04', status:'可用',
     icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3.5v11"/><path d="M7.5 10 12 14.5 16.5 10"/><path d="M5 19.5h14"/></svg>',
     desc:'给 GitHub 下载提速的浏览器扩展。不用装软件、不用改 hosts：装上后 raw 文件、源码包、Release 附件、头像图片自动走最快的加速节点，全程静默，不弹选择页。',
@@ -244,10 +244,11 @@ const APPS=[
       '内容校验：返回 200 但内容是错误页的假节点直接剔除，不会被选上',
       '2 小时缓存 + 20 分钟巡检，当前节点挂了自动换，不用你手动管',
       '兜底：连续 3 次连不上自动切回直连 10 分钟，popup 有提示条可手动恢复',
-      '右键可复制或打开加速链接；支持全部 / 只 raw 两种加速范围'
+      '右键可复制或打开任意链接的加速地址；支持全部 / 只 raw 两种加速范围'
     ],
     dl:'files/github-accel-extension.zip',
     changelog:[
+      ['v1.3.2','面板自愈：后台没响应不再白屏，改用本地数据并给重连按钮；右键菜单加兜底；sync 存储缺失时自动改用 local'],
       ['v1.3.1','补 16 / 48 / 128 三个尺寸图标，工具栏和扩展列表不再显示空白拼图'],
       ['v1.3.0','加兜底：连续 3 次网络层失败自动旁路 10 分钟，到点自动恢复'],
       ['v1.2.1','补右键菜单：复制加速链接、用加速链接打开'],
@@ -287,6 +288,7 @@ const APPS=[
 ];
 
 const UPDATES=[
+  {app:1,ver:'v1.3.2',when:'今天 21:25',txt:'插件 v1.3.2：面板自愈、右键菜单兜底、sync 存储兜底'},
   {app:1,ver:'v1.3.1',when:'今天 20:45',txt:'GitHub 加速插件放进软件库：静默重定向、节点池 80+、带自动兜底'},
   {app:0,ver:'v10.5',when:'今天 12:05',txt:'加速卡右侧补「覆盖 8 个域名」块；状态四卡和预填记录保留'},
   {app:0,ver:'v10',when:'今天 06:25',txt:'新增网络选路：测 DNS 挑最快，再挑最快 IP 写 hosts，可一键还原'},

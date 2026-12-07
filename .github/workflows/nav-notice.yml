@@ -1,0 +1,30 @@
+name: nav-notice
+on:
+  push:
+    branches: [main]
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, '[navn]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          set -e
+          B="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site"
+          for i in $(seq 1 25); do
+            curl -sL --max-time 30 "$B/nav-notice-v4.js?v=n4$RANDOM$i" -o notice.js || true
+            [ "$(md5sum notice.js | cut -d' ' -f1)" = "41f71924025e82931b3d1013c04e46ad" ] && echo OK && break
+            sleep 4
+          done
+          [ "$(md5sum notice.js | cut -d' ' -f1)" = "41f71924025e82931b3d1013c04e46ad" ] || (echo MD5 FAIL; exit 1)
+      - name: commit
+        run: |
+          git config user.name "portal-bot"
+          git config user.email "bot@ciouet.local"
+          git add notice.js
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "notice: four sites visual pass"
+          git push

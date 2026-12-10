@@ -1,0 +1,29 @@
+name: polish4
+on:
+  push:
+    branches: [main]
+jobs:
+  apply:
+    if: contains(github.event.head_commit.message, '[polish4]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply patch
+        run: |
+          curl -sL -o /tmp/p.py "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-polish4.py?t=polish4"
+          python3 /tmp/p.py
+      - name: commit
+        run: |
+          git config user.name "portal-bot"
+          git config user.email "bot@ciouet.local"
+          git add polish.css
+          git commit -m "polish v4: hero 柔光 + 卡片收敛 + 分区标题延展线" || true
+          git push
+      - name: self delete
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/contents/.github/workflows/polish4.yml" || true

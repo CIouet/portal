@@ -351,3 +351,41 @@ html .pn-ok:hover{transform:translateY(-2px)}
 .upd-item,.upd-card{border-radius:12px}
 h2.sec{margin:24px 0 12px}
 .hero .sub{margin-top:6px}
+
+/* ===== 细节打磨 v2（2026-12-10） ===== */
+/* Hero：柔光球替掉硬圆圈，标题渐变带上主色 */
+.hero::after{
+  right:-110px;top:-120px;width:320px;height:320px;border-radius:50%;border:0;box-shadow:none;
+  background:
+    radial-gradient(closest-side,color-mix(in srgb,var(--acc) 20%,transparent),transparent 72%),
+    radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 78%);
+  filter:blur(1px);opacity:.95;
+}
+.hero{
+  background:
+    radial-gradient(620px 260px at 92% -18%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 68%),
+    radial-gradient(460px 220px at -6% 112%,color-mix(in srgb,var(--acc2) 14%,transparent),transparent 70%),
+    linear-gradient(158deg,color-mix(in srgb,var(--surface) 92%,transparent),var(--surface));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--shadow);
+}
+.hero::before{width:54px;height:3px;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
+.hero h1{
+  background-image:linear-gradient(118deg,var(--text) 10%,color-mix(in srgb,var(--acc) 78%,var(--text)) 58%,var(--acc2));
+  letter-spacing:-1.6px!important;
+}
+/* 卡片：底色收敛一点，悬停顶部亮线更精神 */
+.card,.toolcard{
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--acc) 5%,var(--surface)) 0,var(--surface) 132px),
+    linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface-2) 52%,var(--surface)));
+}
+.card::after,.toolcard::after{opacity:.55;transition:opacity .26s,height .26s}
+.card:hover::after,.toolcard:hover::after{opacity:1;height:3px}
+/* 分区标题：右侧拉一条渐隐线，避免孤零零一颗胶囊 */
+h2.sec{position:relative;padding-right:16px}
+h2.sec::after{
+  content:'';position:absolute;left:calc(100% + 12px);top:50%;height:1px;width:min(38vw,420px);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 40%,var(--line)),transparent);
+}
+.chip.on{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 85%,transparent)}
+

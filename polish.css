@@ -389,3 +389,38 @@ h2.sec::after{
 }
 .chip.on{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 85%,transparent)}
 
+
+/* ===== 深色模式专项（2026-12-10） ===== */
+html[data-theme="dark"] .card,html[data-theme="dark"] .toolcard{
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--acc) 9%,var(--surface)) 0,color-mix(in srgb,#ffffff 4%,var(--surface)) 104px,var(--surface) 190px),
+    linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface-2) 58%,var(--surface)));
+  border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 12px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] .card::after,html[data-theme="dark"] .toolcard::after{
+  opacity:.40;
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--acc) 76%,#ffffff 8%),var(--acc2) 52%,transparent 84%);
+}
+html[data-theme="dark"] .card:hover::after,html[data-theme="dark"] .toolcard:hover::after{opacity:.88}
+html[data-theme="dark"] .card:hover,html[data-theme="dark"] .toolcard:hover{
+  border-color:color-mix(in srgb,var(--acc) 42%,rgba(255,255,255,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 26px 56px -28px color-mix(in srgb,var(--acc) 55%,transparent);
+}
+html[data-theme="dark"] .hero{
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 26px 60px -40px rgba(0,0,0,.8);
+}
+html[data-theme="dark"] .hero::after{opacity:.68;filter:blur(2px)}
+html[data-theme="dark"] .ico,html[data-theme="dark"] .toolico{
+  box-shadow:0 14px 26px -16px color-mix(in srgb,var(--acc) 62%,transparent),inset 0 1px 0 rgba(255,255,255,.26);
+}
+html[data-theme="dark"] .top{
+  border-color:rgba(255,255,255,.08);
+  background:color-mix(in srgb,var(--surface) 84%,transparent);
+}
+html[data-theme="dark"] .upd{
+  border-color:rgba(255,255,255,.08);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 11%,var(--surface)),var(--surface) 54%);
+}
+html[data-theme="dark"] .chip.on{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 72%,transparent)}

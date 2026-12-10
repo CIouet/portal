@@ -424,3 +424,27 @@ html[data-theme="dark"] .upd{
   background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 11%,var(--surface)),var(--surface) 54%);
 }
 html[data-theme="dark"] .chip.on{box-shadow:0 10px 22px -12px color-mix(in srgb,var(--acc) 72%,transparent)}
+
+
+/* ===== 手机端专项（2026-12-11） ===== */
+@media (max-width:560px){
+  .top{top:6px;margin:6px 8px 0;border-radius:14px}
+  .top .wrap{padding:0 8px}
+  .top-in{gap:8px;height:54px}
+  .brand small{display:none}
+  .logo{width:32px;height:32px;flex:0 0 32px}
+  .brand b{font-size:15px}
+  .search{height:36px;border-radius:11px}
+  .search input{font-size:12.5px}
+  .icon-btn{width:34px;height:34px;flex:0 0 34px}
+  .hero{padding:30px 18px 20px;margin:12px 0 4px;border-radius:18px}
+  .hero h1{font-size:24px!important}
+  .hero p{font-size:13.5px}
+  .chips{gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{padding:7px 13px;font-size:13px;flex:0 0 auto}
+  .grid{gap:12px}
+  .card,.toolcard{border-radius:16px}
+  .card .btn,.toolcard .btn{min-height:38px}
+  .foot{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+}

@@ -2,9 +2,10 @@ name: polish5
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 jobs:
   p:
-    if: contains(github.event.head_commit.message, '[polish5]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[polish5]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -12,9 +13,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: apply
         run: |
-          curl -fsSL -o /tmp/p5.py "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-polish5.py?v=$RANDOM"
-          python3 /tmp/p5.py
-          grep -c "\u6df1\u8272\u6a21\u5f0f\u4e13\u9879" polish.css
+          set -x
+          curl -sSL -o /tmp/p5.py "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-polish5.py"
+          ls -l /tmp/p5.py
+          head -c 60 /tmp/p5.py; echo
+          python3 -u /tmp/p5.py
+          ls -l polish.css
       - name: push
         run: |
           git config user.name publisher

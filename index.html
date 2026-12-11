@@ -288,7 +288,7 @@ function card(d){
     <div class="card-main">
       <h3>${esc(d.name)}</h3>
       <p>${esc(d.desc||'')}</p>
-      <div class="host"><span class="dot"></span>${esc(host(d.url))}${d.tag?'<span class="dot"></span>'+esc(d.tag):''}</div>
+      <div class="host"><span class="hmain">${esc(host(d.url))}</span>${d.tag?'<i>·</i>'+esc(d.tag):''}</div>
       <div class="st" data-st="${i}"><i></i><em>检测中…</em></div>
     </div>
   </article>`

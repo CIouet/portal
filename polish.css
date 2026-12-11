@@ -528,3 +528,15 @@ html[data-theme="dark"] .to-top{background:#1b202b;border-color:rgba(255,255,255
   .card{padding:10px 11px}
   .host{margin-top:4px}
 }
+
+/* ===== search-empty-2026-12-12 ===== */
+.empty-hint{display:flex;flex-direction:column;align-items:center;gap:10px;padding:52px 20px;margin:6px 0 20px;
+  border:1px dashed var(--line-strong);border-radius:16px;color:var(--text-2);text-align:center;background:var(--surface)}
+.empty-hint[hidden]{display:none}
+.empty-hint .eh-ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:var(--primary);
+  background:color-mix(in srgb,var(--primary) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--primary) 22%,var(--line))}
+.empty-hint b{font-size:14px}
+.empty-hint p{margin:0;font-size:12.5px;color:var(--text-3);max-width:280px;line-height:1.6}
+.empty-hint .eh-clear{margin-top:2px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text-2);
+  border-radius:11px;padding:8px 16px;font:inherit;font-size:12.5px;cursor:pointer}
+.empty-hint .eh-clear:active{transform:scale(.98)}

@@ -495,3 +495,13 @@ html[data-theme="dark"] .empty{
   .card p{font-size:12.5px;line-height:1.55}
   .card .host{font-size:11px}
 }
+
+/* ===== back-to-top-2026-12-12 ===== */
+.to-top{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;
+ width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+ background:var(--surface);color:var(--text-2);border:1px solid var(--line);
+ box-shadow:0 10px 26px -12px rgba(16,24,40,.42);opacity:0;transform:translateY(8px);
+ pointer-events:none;transition:opacity .18s,transform .18s;font-size:15px;line-height:1;cursor:pointer}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:active{transform:scale(.96)}
+html[data-theme="dark"] .to-top{background:#1b202b;border-color:rgba(255,255,255,.12);color:#c9d2e4}

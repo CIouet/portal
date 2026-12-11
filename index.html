@@ -260,7 +260,12 @@ function render(){
     if(!q) return true;
     return (d.name+' '+d.url+' '+(d.desc||'')+' '+(d.cat||'')).toLowerCase().includes(q)
   });
-  listEl.innerHTML = list.length? groupHtml(list) : '<div class="empty">没有匹配的网站</div>';
+  /* search-hits-2026-12-12 */
+  var hits = q ? '<div class="hits">找到 <b>'+list.length+' 个</b> · 共 '+data.length+' 个站点</div>' : '';
+  var emptyHtml = '<div class="empty"><b>没有匹配的网站</b><p>换个关键词试试，或者把分类切回「全部」。清空搜索能看到全部 '+data.length+' 个站点。</p><button class="eh-clear" data-act="clearq">清空搜索</button></div>';
+  listEl.innerHTML = hits + (list.length? groupHtml(list) : emptyHtml);
+  var clr = listEl.querySelector('[data-act="clearq"]');
+  if(clr) clr.onclick = function(){ qEl.value = ''; render(); };
   count.textContent=data.length;
   listEl.querySelectorAll('[data-st]').forEach(function(e){
     const v=ST[e.dataset.st];

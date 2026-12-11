@@ -479,3 +479,9 @@ html[data-theme="dark"] .empty{
     box-shadow:0 10px 22px -20px rgba(15,23,42,.5)}
   html,body{overscroll-behavior-y:contain}
 }
+
+/* touch-static-shadow-2026-12-11 */
+@media (hover:none){
+  .card,.pcard,.kind{transition:border-color .16s,background-color .16s}
+  .card:hover,.pcard:hover,.kind:hover{transform:none;box-shadow:var(--card-sh,rgba(15,23,42,.06) 0 6px 18px -12px);border-color:var(--line)}
+}

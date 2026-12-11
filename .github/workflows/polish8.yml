@@ -1,0 +1,25 @@
+name: polish8
+on:
+  push:
+    branches: [main]
+jobs:
+  p8:
+    if: contains(github.event.head_commit.message, '[polish8]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          curl -fsSL "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-jenny.py?v=$RANDOM" -o /tmp/p.py
+          python3 /tmp/p.py
+          grep -c "website-favorites/jenny" index.html
+      - name: push
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          git add index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "portal: jenny entry card"
+          git push

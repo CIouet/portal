@@ -471,3 +471,11 @@ html[data-theme="dark"] .empty{
   background:radial-gradient(460px 230px at 50% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 72%),
              color-mix(in srgb,var(--surface) 96%,transparent);
 }
+
+/* mobile-scroll-stable-2026-12-11 */
+@media (max-width:760px){
+  .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:color-mix(in srgb,var(--surface) 96%,transparent);
+    box-shadow:0 10px 22px -20px rgba(15,23,42,.5)}
+  html,body{overscroll-behavior-y:contain}
+}

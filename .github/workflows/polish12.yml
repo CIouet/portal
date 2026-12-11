@@ -1,0 +1,27 @@
+name: polish12
+on:
+  push:
+    branches: [main]
+jobs:
+  p:
+    if: contains(github.event.head_commit.message, '[polish12]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply backtop
+        run: |
+          set -e
+          B="https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site"
+          curl -fsSL "$B/backtop.js?v=$RANDOM" -o backtop.js
+          curl -fsSL "$B/portal-backtop.py?v=$RANDOM" -o /tmp/patch.py
+          python3 /tmp/patch.py
+      - name: push
+        run: |
+          git config user.name polish-bot
+          git config user.email polish-bot@users.noreply.github.com
+          git add backtop.js polish.css index.html about.html games.html software.html tools.html updates.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "portal: back to top button"
+          git push

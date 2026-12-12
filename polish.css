@@ -553,3 +553,19 @@ html[data-theme="dark"] .to-top{background:#1b202b;border-color:rgba(255,255,255
 html[data-theme="dark"] .empty{border-color:rgba(255,255,255,.14)}
 html[data-theme="dark"] .empty .eh-clear{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#dbe2ee}
 /* empty-refine-2026-12-12 */
+
+/* ===== 手机按压反馈 + 深色文字层级（2026-12-12 cardtap） ===== */
+@media (hover:none){
+  .card:active,.toolcard:active{
+    transform:scale(.982);
+    border-color:color-mix(in srgb,var(--acc) 40%,var(--line));
+    box-shadow:0 14px 28px -22px color-mix(in srgb,var(--acc) 70%,transparent),var(--shadow);
+    transition:transform .1s ease-out,box-shadow .1s ease-out,border-color .1s ease-out;
+  }
+  .card:active .ico,.toolcard:active .toolico{transform:scale(.96)}
+  .chip:active,.icon-btn:active{transform:scale(.95)}
+}
+html[data-theme="dark"] .card p{color:#bcc4d4}
+html[data-theme="dark"] .host .hmain{color:#aab3c6}
+html[data-theme="dark"] .host .st{color:#98a1b4}
+html[data-theme="dark"] .card h3,html[data-theme="dark"] .toolcard b{text-shadow:0 1px 0 rgba(0,0,0,.4)}

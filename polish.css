@@ -569,3 +569,19 @@ html[data-theme="dark"] .card p{color:#bcc4d4}
 html[data-theme="dark"] .host .hmain{color:#aab3c6}
 html[data-theme="dark"] .host .st{color:#98a1b4}
 html[data-theme="dark"] .card h3,html[data-theme="dark"] .toolcard b{text-shadow:0 1px 0 rgba(0,0,0,.4)}
+
+/* ===== 子页顶栏在窄屏不溢出（2026-12-12 subbar） ===== */
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .top-in{gap:8px;height:56px}
+  .spacer{display:none!important}
+  .search{max-width:none!important;height:34px;padding:0 10px;min-width:0}
+  .search input{font-size:12.5px}
+  .search svg{width:15px;height:15px}
+  .icon-btn{width:34px;height:34px;flex:0 0 34px}
+  .top .btn{padding:7px 11px;font-size:12.5px;border-radius:10px}
+  .brand b{font-size:15px}
+  .logo{width:30px;height:30px;flex:0 0 30px}
+  .hero{padding:26px 0 4px}
+  .hero h1{font-size:26px!important}
+}

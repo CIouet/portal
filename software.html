@@ -212,13 +212,14 @@ const GH_MARK = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 .297c-6.63 0-
 
 const APPS=[
   {
-    name:'GitHub 工具箱', ver:'v12.1', size:'5.6 MB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
+    name:'GitHub 工具箱', ver:'v12.2', size:'5.6 MB', plat:'Windows', os:'Windows 8.1 / 10 / 11',
     date:'2026-12-12', status:'可用', icon:GH_MARK,
-    desc:'一键给 GitHub 加速：先用 DoH 拿现网 IP（Cloudflare / 阿里 / 腾讯），和内置候选池合并去重，再逐个测 TCP + TLS，最快且真能握手的那条写进 hosts；随时一键还原。v12.1 修的就是「一个 IP 都连不上」——以前只用写死的固定 IP，现在每个域名都会显示候选总数和现网解析数；全部不通会提示改用本地代理端口。v12 起还有「网络选路」面板：4 个公共 DNS 测速择优、再挑最快 IP；内置 aria2 下载引擎，单个 exe 不用安装。',
-    feats:['v12.1 加速改为 DoH 动态解析：Cloudflare 1.1.1.1 / 阿里 dns.alidns.com / 腾讯 doh.pub 三家并行，取现网 A 记录','候选池 = 内置 IP + 现网解析，去重后逐个测 TCP 与 TLS，只有真拿到 HTTP 响应的才算可用','运行记录里每个域名显示「共 N 个候选（含现网 M 个）」，一眼看出解析有没有成功','全部候选不通时给明确下一步：改用菜单里的本地代理端口（7890 / 7897 / 10809）','v12 网络选路面板：4 个公共 DNS 测速择优，改完可从注册表原样恢复','v12 内置 aria2c 下载引擎，单 exe 直接跑，不依赖系统组件','hosts 只写 # gh-accel 标记段，还原只删自己的行','定时自检每 60 分钟重测一遍，慢了自动换成更快的 IP','Win8.1 去闪屏：去掉整窗透明度淡入，顶部双缓冲 + WS_EX_COMPOSITED'],
-    dl:'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/tools/GitHubToolboxGui.exe?v=20261212v13',
-    src:{f:'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/toolsrc/v13/GitHubToolbox-v12.1-source.zip',t:'源代码 + 编译说明',short:'源码包',sz:'54 KB'},
+    desc:'一键给 GitHub 加速：先用 DoH 拿现网 IP（阿里 / 腾讯为主，Cloudflare 兜底），和内置候选池合并去重，再逐个测 TCP + TLS，最快且真能握手的那条写进 hosts；随时一键还原。v12.1 修了「一个 IP 都连不上」；v12.2 又把 DNS 阶段从十几秒压到几秒——只查 6 个代表域名，其余复用同组结果，某家 DoH 连续失败就整轮跳过。全部不通仍会提示改用本地代理端口。v12 起还有「网络选路」面板：4 个公共 DNS 测速择优、再挑最快 IP；内置 aria2 下载引擎，单个 exe 不用安装。',
+    feats:['v12.2 DoH 只查 6 个代表域名（github / api / githubassets / raw / gist / codeload），DNS 阶段压到几秒','v12.2 单域名候选最多 6 个（现网优先 3 + 内置补足），TCP 0.7 秒、TLS 只试前 2 个','v12.2 强制停止阈值 100 → 180 秒，慢网络不再被误杀','v12.2 阿里 / 腾讯 DoH 优先，某家连续失败 2 次本轮直接跳过','v12.1 加速前用 DoH 拉现网 A 记录，和内置池合并后再测 TCP 与 TLS','v12 网络选路面板：4 个公共 DNS 测速择优，改完可从注册表原样恢复','v12 内置 aria2c 下载引擎，单 exe 直接跑，不依赖系统组件','hosts 只写 # gh-accel 标记段，还原只删自己的行','定时自检每 60 分钟重测一遍，慢了自动换成更快的 IP'],
+    dl:'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/jenny/tools/GitHubToolboxGui.exe?v=20261212v14',
+    src:{f:'https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/toolsrc/v13/GitHubToolbox-v12.2-source.zip',t:'源代码 + 编译说明',short:'源码包',sz:'55 KB'},
     changelog:[
+      ['v12.2','DoH 只查 6 个代表域名、失败快速跳过，修「超过 100 秒被强制停止」'],
       ['v12.1','加速改用 DoH 拉现网 IP 再测速；全不通时提示改用代理端口'],
       ['v12','新增网络选路面板（DNS 择优 + IP 择优）；内置 aria2 下载引擎'],
       ['v11','加速卡补「覆盖域名」块，GH 徽标 + 域名分组，把右侧空白填上'],
@@ -290,6 +291,7 @@ const APPS=[
 const UPDATES=[
   {app:1,ver:'v1.3.2',when:'今天 21:25',txt:'插件 v1.3.2：面板自愈、右键菜单兜底、sync 存储兜底'},
   {app:1,ver:'v1.3.1',when:'今天 20:45',txt:'GitHub 加速插件放进软件库：静默重定向、节点池 80+、带自动兜底'},
+  {app:0,ver:'v12.2',when:'今天 23:40',txt:'测速提速：只查 6 个代表域名、候选封顶 6 个、超时放宽到 180 秒'},
   {app:0,ver:'v12.1',when:'今天 23:20',txt:'加速改成 DoH 现网解析再测速，修「一个 IP 都连不上」'},
   {app:0,ver:'v10.5',when:'今天 12:05',txt:'加速卡右侧补「覆盖 8 个域名」块；状态四卡和预填记录保留'},
   {app:0,ver:'v10',when:'今天 06:25',txt:'新增网络选路：测 DNS 挑最快，再挑最快 IP 写 hosts，可一键还原'},

@@ -1,0 +1,35 @@
+name: polish27
+on:
+  push:
+    branches: [main]
+jobs:
+  p:
+    if: contains(github.event.head_commit.message, '[ab14]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch about copy
+        run: |
+          python3 - <<'EOF'
+import io
+p='about.html'
+s=io.open(p,encoding='utf-8').read()
+a='写进 hosts 里 GitHub 的 8 个域名，随时一键还原，不动别的条目。'
+b='写进 hosts 里 GitHub 的 14 个域名（含 raw、codeload、gist 这些下载相关的），随时一键还原，不动别的条目。'
+s=s.replace(a,b)
+a2='加速只动 hosts 里带标记的 8 行，还原时只删自己的'
+b2='加速只动 hosts 里带 gh-accel 标记的 14 个域名，还原时只删自己的'
+s=s.replace(a2,b2)
+io.open(p,'w',encoding='utf-8').write(s)
+print('14 个域名 count', s.count('14 个域名'))
+EOF
+      - name: commit + self remove
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          git rm .github/workflows/polish27.yml
+          git add about.html
+          git commit -m "about: domain count 14 (polish27 self-clean)"
+          git push

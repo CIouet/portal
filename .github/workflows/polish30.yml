@@ -1,0 +1,24 @@
+name: polish30
+on:
+  push:
+    branches: [main]
+jobs:
+  p:
+    if: contains(github.event.head_commit.message, '[sw123]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull software page
+        run: |
+          curl -fsSL -o software.html "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-software-v123.html?v=$RANDOM"
+          grep -c "v12.3" software.html
+      - name: commit and clean
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          git rm -q .github/workflows/polish30.yml || true
+          git add software.html
+          git commit -m "software: toolbox v12.3" || true
+          git push

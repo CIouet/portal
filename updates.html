@@ -171,7 +171,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="polish.css">
-</head>
+<!-- updates-2026-12-12 --></head>
 <body>
 <div class="top">
   <div class="wrap top-in">
@@ -192,6 +192,27 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     <p style="margin:0;font-size:13.6px;color:var(--text-2)">按时间倒序，最新的在最上面。修了什么、改了什么，一条条记着，回头能查到每一版的样子。</p>
   </div>
   <div class="tl">
+    <div class="day">2026-12-12 · 今天</div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>16:30 · 全站 · 搜索</span></div>
+      <h3>四个站点的搜索都说人话了</h3>
+      <ul><li>命中数先给出来：Jenny「搜到 N 个 · 共 304 个资源」，导航站首页、软件库、游戏页「找到 N 个 · 共 M 个」，私人库也补了一行</li><li>没有结果时统一换成虚线面板：放大镜、一句建议、一个「清空搜索」按钮，点了顺手把分类切回「全部」</li><li>导航站那一版起初覆盖掉了原面板的边框和图标，深色下几乎只剩文字，已改成叠加方式并单独给深色补亮度</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>16:00 · 收藏夹 / 私人库 / Jenny · 交互</span></div>
+      <h3>弹窗可以往下拖关掉</h3>
+      <ul><li>三站同一套手势：按住顶部抓手下滑，弹窗跟着手指走，超过约四分之一屏松手即关闭，短拖自动回弹</li><li>内容向上滚过之后不再响应，避免读长内容时误关；桌面端保持点取消或点遮罩</li><li>Jenny 试过把遮罩透明度和拖动距离联动，结果弹窗整体变半透明，已回退成只位移</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>15:40 · 导航站 · 在线工具</span></div>
+      <h3>七个工具之间能互相跳了</h3>
+      <ul><li>每个工具页标题下补一条切换条：JSON、时间戳、Base64、URL、命名、二维码、MC 崩溃，当前那个高亮，手机上可横向滑动</li><li>之前从卡片进到工具页就没有出口，只能按浏览器返回；现在一键横跳</li><li>工具页那句「进去后没有切换入口」的说明同步改了</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>15:20 · Jenny · 体验</span></div>
+      <h3>搜完不用再往下翻两屏</h3>
+      <ul><li>在页首输入关键词后，结果区还在屏幕外就自动平滑滚到列表开头，并留 130px 余量避开吸顶筛选栏</li><li>关键词清空、或列表已经在视野里时不会乱跳</li></ul>
+    </div></div>
     <div class="day">2026-12-04</div>
     <div class="node"><div class="box">
       <div class="hd"><span>22:55 · 全站 · 视觉</span></div>

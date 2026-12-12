@@ -10,29 +10,23 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: append css
+      - name: fetch polish.css
         run: |
-          if grep -q 'cardtap-2026-12-12' polish.css; then echo already; exit 0; fi
-          cat >> polish.css <<'EOF'
-
-/* ===== cardtap-2026-12-12 · 手机按压反馈 + 深色文字层级 ===== */
-@media (hover:none){
-  .card:active,.toolcard:active{
-    transform:scale(.982);
-    border-color:color-mix(in srgb,var(--acc) 40%,var(--line));
-    box-shadow:0 14px 28px -22px color-mix(in srgb,var(--acc) 70%,transparent),var(--shadow);
-    transition:transform .1s ease-out,box-shadow .1s ease-out,border-color .1s ease-out;
-  }
-  .card:active .ico,.toolcard:active .toolico{transform:scale(.96)}
-  .chip:active,.icon-btn:active{transform:scale(.95)}
-}
-html[data-theme="dark"] .card p{color:#bcc4d4}
-html[data-theme="dark"] .host .hmain{color:#aab3c6}
-html[data-theme="dark"] .host .st{color:#98a1b4}
-html[data-theme="dark"] .card h3,html[data-theme="dark"] .toolcard b{text-shadow:0 1px 0 rgba(0,0,0,.4)}
-EOF
+          ok=0
+          for i in $(seq 1 20); do
+            curl -fsSL -o /tmp/p.css "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/portal-polish-v3.css?v=$RANDOM" || true
+            m=$(md5sum /tmp/p.css 2>/dev/null | cut -d' ' -f1)
+            echo "try $i $m $(wc -c < /tmp/p.css 2>/dev/null)"
+            if [ "$m" = "2f539d601c07b75924122e407fb01958" ]; then ok=1; break; fi
+            sleep 4
+          done
+          test "$ok" = "1"
+          cp /tmp/p.css polish.css
+      - name: push
+        run: |
           git config user.name publisher
           git config user.email publisher@users.noreply.github.com
           git add polish.css
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "polish: mobile press + dark text"
           git push

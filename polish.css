@@ -585,3 +585,17 @@ html[data-theme="dark"] .card h3,html[data-theme="dark"] .toolcard b{text-shadow
   .hero{padding:26px 0 4px}
   .hero h1{font-size:26px!important}
 }
+
+/* ===== homescroll-2026-12-13：本站卡片不再出现孤零零的圆点 ===== */
+.host .hmain:empty + i{display:none}
+.host .hmain:empty{display:none}
+
+@media (max-width:560px){
+  .top-in{gap:8px}
+  .icon-btn{width:34px;height:34px;border-radius:10px}
+  .search{padding:0 10px;height:36px}
+  .search input{font-size:13px}
+  .search input::placeholder{font-size:12.5px}
+  .host{flex-wrap:wrap;row-gap:2px;margin-top:7px}
+  .chip{padding:5px 11px;font-size:12.5px}
+}

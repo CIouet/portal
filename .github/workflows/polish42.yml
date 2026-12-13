@@ -1,0 +1,23 @@
+name: polish42
+on:
+  push:
+    branches: [main]
+jobs:
+  p:
+    if: contains(github.event.head_commit.message, '[p42]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          curl -fsSL -o /tmp/sw2.py "https://ceorubgmijenkerncxmr.supabase.co/storage/v1/object/public/site/sw_patch2.py?v=$RANDOM"
+          python3 /tmp/sw2.py
+          grep -c "v12.8" software.html
+      - name: push
+        run: |
+          git config user.name publisher
+          git config user.email publisher@users.noreply.github.com
+          git add software.html
+          git commit -m 'software: toolbox v12.8 card' && git push

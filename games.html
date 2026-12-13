@@ -163,6 +163,14 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="polish.css">
+<style>
+/* ===== descfold-2026-12-13：游戏页手机端描述折 4 行 ===== */
+@media (max-width:560px){
+  .desc.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .desc-more{margin:-2px 0 2px;padding:0;border:0;background:none;color:var(--primary);
+    font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+}
+</style>
 </head>
 <body>
 
@@ -174,7 +182,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     </div>
     <div class="search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" placeholder="搜索游戏名、类型、平台…" autocomplete="off">
+      <input id="q" placeholder="搜游戏 / 类型 / 平台" autocomplete="off">
     </div>
     <div class="spacer"></div>
     <a class="btn ghost" href="index.html">导航站</a>
@@ -309,6 +317,19 @@ function render(){
   }).join(''):emptyHTML();
   countEl.textContent=GAMES.length;
   grid.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));
+  /* descfold-2026-12-13 */
+  try{
+    if(window.matchMedia('(max-width:560px)').matches){
+      grid.querySelectorAll('.desc').forEach(function(p){
+        if(p.textContent.length < 90) return;
+        p.classList.add('clamp');
+        var b=document.createElement('button');
+        b.className='desc-more'; b.type='button'; b.textContent='展开全文';
+        b.onclick=function(){ var folded=p.classList.toggle('clamp'); b.textContent = folded ? '展开全文' : '收起'; };
+        p.parentNode.insertBefore(b, p.nextSibling);
+      });
+    }
+  }catch(e){}
 }
 function openDetail(i){
   const g=GAMES[i];

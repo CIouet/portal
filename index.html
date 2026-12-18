@@ -948,7 +948,7 @@ function probe(url){
     const ac=new AbortController();
     const timer=setTimeout(function(){try{ac.abort()}catch(e){};res('slow')},5000);
     const done=function(v){clearTimeout(timer);res(v)};
-    fetch(url,{mode:'no-cors',cache:'no-store',signal:ac.signal})
+    fetch(url,{method:'HEAD',mode:'no-cors',cache:'no-store',signal:ac.signal})
       .then(function(){done('ok')})
       .catch(function(e){done(e&&e.name==='AbortError'?'slow':'fail')});
   });

@@ -267,18 +267,10 @@ const APPS=[
 ];
 
 const UPDATES=[
-  {app:1,ver:'v1.3.2',when:'今天 21:25',txt:'插件 v1.3.2：面板自愈、右键菜单兜底、sync 存储兜底'},
-  {app:1,ver:'v1.3.1',when:'今天 20:45',txt:'GitHub 加速插件放进软件库：静默重定向、节点池 80+、带自动兜底'},
-  {app:0,ver:'v12.4',when:'今天 02:26',txt:'启动提速：窗口先出、脚本后台解包，按钮先灰后亮；同时保留 v12.3 的慢线路兜底'},
-  {app:0,ver:'v12.1',when:'今天 23:20',txt:'加速改成 DoH 现网解析再测速，修「一个 IP 都连不上」'},
-  {app:0,ver:'v10.5',when:'今天 12:05',txt:'加速卡右侧补「覆盖 8 个域名」块；状态四卡和预填记录保留'},
-  {app:0,ver:'v10',when:'今天 06:25',txt:'新增网络选路：测 DNS 挑最快，再挑最快 IP 写 hosts，可一键还原'},
-  {app:3,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'},
-  {app:0,ver:'v9',when:'今天 03:20',txt:'新加定时自检，每 60 分钟重测一次，慢了自动换 IP'},
-  {app:0,ver:'v7',when:'今天 19:25',txt:'加速卡片改成整行，新增「打开 GitHub」按钮'},
-  {app:0,ver:'v6',when:'今天 18:31',txt:'新增「最小化到托盘」，勾选后记住'},
-  {app:0,ver:'v5',when:'今天 18:24',txt:'修卡死：去掉脚本末尾的等待回车；测速按 IP 去重'},
-  {app:2,ver:'2026-11-28',when:'今天 18:10',txt:'命令行版打包，含 RUN.bat 菜单与 README'}
+  {app:-1,ver:'2026-12-18',when:'今天 00:45',txt:'软件库下架 GitHub 工具箱：GUI 版（v1–v13.1）和命令行版一起撤，页面上只剩插件和曲奇工具箱；文件还留在存储里，随时能恢复'},
+  {app:0,ver:'v1.3.2',when:'今天 21:25',txt:'插件 v1.3.2：面板自愈、右键菜单兜底、sync 存储兜底'},
+  {app:0,ver:'v1.3.1',when:'今天 20:45',txt:'GitHub 加速插件放进软件库：静默重定向、节点池 80+、带自动兜底'},
+  {app:1,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'}
 ];
 
 let filter='全部';
@@ -300,10 +292,10 @@ function renderUpdates(){
   el.innerHTML=UPDATES.map((u,i)=>`
     <article class="upd-card" data-u="${i}">
       <div class="upd-top"><span class="upd-ver">${esc(u.ver)}</span><span>${esc(u.when)}</span></div>
-      <div class="upd-name">${esc(APPS[u.app].name)}</div>
+      <div class="upd-name">${esc((APPS[u.app]||{}).name||"软件库")}</div>
       <div class="upd-txt">${esc(u.txt)}</div>
     </article>`).join('');
-  el.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>openDetail(UPDATES[+c.dataset.u].app));
+  el.querySelectorAll('[data-u]').forEach(c=>{const u=UPDATES[+c.dataset.u];if(u&&APPS[u.app])c.onclick=()=>openDetail(u.app);});
   const box=document.getElementById('updBox'), btn=document.getElementById('updToggle');
   btn.onclick=()=>{const closed=box.classList.toggle('closed');btn.setAttribute('aria-expanded',String(!closed))};
   btn.setAttribute('aria-expanded','false');

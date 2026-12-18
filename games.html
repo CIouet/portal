@@ -1166,5 +1166,11 @@ t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(fun
 })();
 
 </script>
+<script>
+/*sw-register-2026-12-19*/
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+</script>
 </body>
 </html>

@@ -267,7 +267,7 @@ const APPS=[
 ];
 
 const UPDATES=[
-  {app:-1,ver:'2026-12-18',when:'今天 00:45',txt:'软件库下架 GitHub 工具箱：GUI 版（v1–v13.1）和命令行版一起撤，页面上只剩插件和曲奇工具箱；文件还留在存储里，随时能恢复'},
+  {app:-1,ver:'2026-12-18',when:'今天 00:45',txt:'两个 GitHub 工具箱一起下架，只留插件和曲奇工具箱；文件还在存储里，随时能恢复'},
   {app:0,ver:'v1.3.2',when:'今天 21:25',txt:'插件 v1.3.2：面板自愈、右键菜单兜底、sync 存储兜底'},
   {app:0,ver:'v1.3.1',when:'今天 20:45',txt:'GitHub 加速插件放进软件库：静默重定向、节点池 80+、带自动兜底'},
   {app:1,ver:'2026-11-28',when:'今天 22:40',txt:'曲奇工具箱从游戏资源挪到软件库：喵化 + 定时自动发言，含 Win7 版'}
@@ -297,7 +297,21 @@ function renderUpdates(){
     </article>`).join('');
   el.querySelectorAll('[data-u]').forEach(c=>{const u=UPDATES[+c.dataset.u];if(u&&APPS[u.app])c.onclick=()=>openDetail(u.app);});
   const box=document.getElementById('updBox'), btn=document.getElementById('updToggle');
-  btn.onclick=()=>{const closed=box.classList.toggle('closed');btn.setAttribute('aria-expanded',String(!closed))};
+  function setUpdOpen(open){
+    box.classList.toggle('closed',!open);
+    btn.setAttribute('aria-expanded',String(open));
+  }
+  /* updfold-2026-12-19：宽屏默认展开，手机默认收起，用户手动改过就记住 */
+  var updPref=null;
+  try{ updPref=localStorage.getItem('portal.upd.open'); }catch(e){}
+  if(updPref==='1') setUpdOpen(true);
+  else if(updPref==='0') setUpdOpen(false);
+  else setUpdOpen(window.innerWidth>860);
+  btn.onclick=()=>{
+    var open=box.classList.contains('closed');
+    setUpdOpen(open);
+    try{ localStorage.setItem('portal.upd.open', open?'1':'0'); }catch(e){}
+  };
   btn.setAttribute('aria-expanded','false');
 }
 
@@ -400,7 +414,7 @@ render();
 <script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
 t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
 
-<script src="notice.js?v=20261218"></script>
+<script src="notice.js?v=20261219"></script>
 <script src="backtop.js" defer></script>
 <script src="empty.js" defer></script>
 </body>

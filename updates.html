@@ -193,7 +193,24 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
     <p style="margin:0;font-size:13.6px;color:var(--text-2)">按时间倒序，最新的在最上面。修了什么、改了什么，一条条记着，回头能查到每一版的样子。</p>
   </div>
   <div class="tl">
-    <div class="day">2026-12-12 · 今天</div>
+<!-- upd-2026-12-19-sync -->
+    <div class="day">2026-12-19 · 今天</div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>02:20 · 全站 · 公告</span></div>
+      <h3>弹窗公告终于会更新了</h3>
+      <ul><li>查出来公告读的是仓库里的静态 notice.js，不是数据库那张表——前几轮写进去的公告其实一次都没显示过，页面一直弹 12-04 那条旧的</li><li>引用 notice.js 时也没带版本号，浏览器缓存让它永远不刷新；现在全站都带 ?v= 日期</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>01:40 · 软件库 · 布局</span></div>
+      <h3>「最近更新」宽屏默认展开</h3>
+      <ul><li>宽于 860px 一进来就看得到最近四条记录，手机仍收起；手动点过的开关记在本地，下次照你的选择开合</li><li>删卡后更新记录是按数组下标引用软件的，下标错位会让整块渲染崩掉——清掉下架条目、重新编号，并在取值和点击处都加了容错</li></ul>
+    </div></div>
+    <div class="node"><div class="box">
+      <div class="hd"><span>01:10 · 软件库 · 下架</span></div>
+      <h3>GitHub 加速工具箱撤了</h3>
+      <ul><li>GUI 版和命令行版都不再提供：改 hosts 换 IP 这套在本机绕不过 TLS 校验，效果不稳</li><li>软件库只留 GitHub 加速插件和曲奇工具箱，更新记录里 8 条相关历史条目一并清掉</li><li>工具文件还留在存储里，想要随时能恢复</li></ul>
+    </div></div>
+    <div class="day">2026-12-12</div>
     <div class="node"><div class="box">
       <div class="hd"><span>16:30 · 全站 · 搜索</span></div>
       <h3>四个站点的搜索都说人话了</h3>
@@ -242,7 +259,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       <h3>GitHub 加速插件放进软件库</h3>
       <ul><li>新增一张插件卡：GitHub 加速插件 v1.3.1，25 KB；下载解压后到 se://extensions/ 开发者模式，加载已解压的扩展程序</li><li>只接管下载链路：raw 文件、源码包、Release 附件、头像走加速节点，静默重定向不弹选择页；网页本体和 git clone 不碰</li><li>节点池 80+ 每 6 小时刷新，一键测速按延迟排名；测速时校验返回内容，假节点直接剔除；连续 3 次连不上自动旁路直连 10 分钟</li><li>文件是 github-accel-extension.zip，和软件库里的卡指向同一份</li></ul>
     </div></div>
-    <div class="day">2026-11-29 · 今天</div>
+    <div class="day">2026-11-29</div>
     <div class="node"><div class="box">
       <div class="hd"><span>13:12 · 软件库</span></div>
       <h3>GitHub 工具箱加源码包下载</h3>
@@ -353,7 +370,7 @@ button,input{font-family:inherit;font-size:inherit;color:inherit}
       <h3>前缀直达修好了</h3>
       <ul><li>原来只打 g 回车没反应，必须「g 空格 关键词」；现在纯前缀也跳首页</li><li>后面带关键词仍是站内搜；中文输入法确认回车不再误触发</li><li>搜索框下加了一行小字，提示这记回车会去哪</li></ul>
     </div></div>
-    <div class="day">2026-11-28 · 昨天</div>
+    <div class="day">2026-11-28</div>
     <div class="node"><div class="box">
       <div class="hd"><span>23:05 · 全站</span></div>
       <h3>文案重写了一遍</h3>
@@ -438,7 +455,7 @@ try{const t=localStorage.getItem('portal.theme');if(t)setTheme(t)}catch(e){}
 <script id="motion-stagger">(function(){var S='.card,.upd-card,.node,.chip,.tile';function t(){var els=document.querySelectorAll(S);for(var i=0;i<els.length;i++)els[i].style.setProperty('--i',Math.min(i,16));}
 t();document.addEventListener('DOMContentLoaded',t);try{new MutationObserver(function(){t()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}setTimeout(t,300);})();</script>
 
-<script src="notice.js?v=20261219"></script>
+<script src="notice.js?v=20261219b"></script>
 <script src="backtop.js" defer></script>
 <script src="empty.js" defer></script>
 </body>
